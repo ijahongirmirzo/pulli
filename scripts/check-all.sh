@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runs every gate in AGENTS.md ("Build and test") in order and prints one line per gate:
+# Runs every gate (vendored libraries, build, tests, no long dashes, design backup) in order and prints one line per gate:
 #   1. Vendored libraries (libusb + libmtp in Vendor/out; built if missing)
 #   2. Swift build
 #   3. Package tests (scripts/test.sh, one test at a time like CI)
@@ -67,7 +67,14 @@ no_long_dashes() {
 }
 
 design_backup() {
-    if ! curl -s -m 8 -o /dev/null https://devbox.tail4bda7b.ts.net:7456/; then
+    local url="${OPENDESIGN_URL:-}"
+    if [ -z "$url" ] && [ -f .opendesign-url ]; then url=$(head -1 .opendesign-url); fi
+    if [ -z "$url" ]; then
+        echo "OPENDESIGN_URL is not set and there is no .opendesign-url; skipped"
+        summary+=("[WARN] Design backup not checked: no OpenDesign address")
+        return 0
+    fi
+    if ! curl -s -m 8 -o /dev/null "$url/"; then
         echo "OpenDesign is not reachable (Tailscale off?); skipped"
         summary+=("[WARN] Design backup not checked: OpenDesign unreachable")
         return 0

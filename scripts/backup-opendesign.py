@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Back up the Pulli boards from OpenDesign into design/boards/.
 
-OpenDesign (self-hosted on the devbox) holds the live design. If it fails or loses data, design/boards/
+OpenDesign (self-hosted) holds the live design. If it fails or loses data, design/boards/
 is what we import again. Run this after every design change made in OpenDesign, then commit.
 
 It uses OpenDesign's own export (GET /api/projects/<id>/archive?root=Pulli-App-Design, the project zip
@@ -13,8 +13,9 @@ Usage (repo root):
     python3 scripts/backup-opendesign.py            download and write the backup
     python3 scripts/backup-opendesign.py --check    report differences only, write nothing
 
-Environment overrides: OPENDESIGN_URL, OPENDESIGN_PROJECT.
-Needs Tailscale access to the devbox.
+The server's address is private: it comes from OPENDESIGN_URL or, if that is not set, from the first
+line of .opendesign-url in the repo root (a local file that is never committed). OPENDESIGN_PROJECT
+overrides the project id.
 """
 import io
 import json
@@ -25,7 +26,18 @@ import urllib.parse
 import zipfile
 from pathlib import Path
 
-BASE = os.environ.get("OPENDESIGN_URL", "https://devbox.tail4bda7b.ts.net:7456").rstrip("/")
+def _base_url() -> str:
+    url = os.environ.get("OPENDESIGN_URL", "").strip()
+    local = Path(__file__).resolve().parent.parent / ".opendesign-url"
+    if not url and local.exists():
+        text = local.read_text().strip()
+        url = text.splitlines()[0].strip() if text else ""
+    if not url:
+        sys.exit("Set OPENDESIGN_URL (or put the address in .opendesign-url) to reach OpenDesign.")
+    return url.rstrip("/")
+
+
+BASE = _base_url()
 PROJECT = os.environ.get("OPENDESIGN_PROJECT", "f82970a7-5ae5-4586-8206-4c120ca88703")
 FOLDER = "Pulli-App-Design/"
 ROOT = Path(__file__).resolve().parent.parent

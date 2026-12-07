@@ -1,7 +1,7 @@
 # Screen designs
 
 Since 2026-12-07 the design lives in the owner's self-hosted OpenDesign
-(`https://devbox.tail4bda7b.ts.net:7456`, Tailscale only), project **Pulli Design**, with the boards in
+(private; the scripts read its address from `OPENDESIGN_URL` or a local `.opendesign-url`), project **Pulli Design**, with the boards in
 `Pulli-App-Design/` and `Canvas.html` as the overview of every board. `design/boards/` is its backup
 (refresh it with `python3 scripts/backup-opendesign.py` after every change there), and
 [PULLI-DESIGN-RULES.md](PULLI-DESIGN-RULES.md) holds the rules for every design agent.
