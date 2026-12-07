@@ -44,6 +44,11 @@ public final class HTTPServer: @unchecked Sendable {
     private let listener: NWListener
     private let handler: Handler
     private let queue = DispatchQueue(label: "pulli.drive.http")
+    /// Open connections, so `stop` can close them: Finder keeps its connections alive between
+    /// requests, and a stopped drive must not go on serving them (and opening the phone).
+    private let lock = NSLock()
+    private var connections: [ObjectIdentifier: NWConnection] = [:]
+    private var stopped = false
 
     public init(handler: @escaping Handler) throws {
         let parameters = NWParameters.tcp
@@ -68,7 +73,7 @@ public final class HTTPServer: @unchecked Sendable {
                 }
             }
             listener.newConnectionHandler = { [weak self] connection in
-                guard let self else { connection.cancel(); return }
+                guard let self, self.track(connection) else { connection.cancel(); return }
                 connection.start(queue: self.queue)
                 Task { await self.serve(connection) }
             }
@@ -77,15 +82,39 @@ public final class HTTPServer: @unchecked Sendable {
         return port
     }
 
+    /// Stops listening and closes every open connection.
     public func stop() {
+        lock.lock()
+        stopped = true
+        let open = Array(connections.values)
+        connections.removeAll()
+        lock.unlock()
         listener.cancel()
+        for connection in open { connection.cancel() }
+    }
+
+    private func track(_ connection: NWConnection) -> Bool {
+        lock.lock()
+        defer { lock.unlock() }
+        guard !stopped else { return false }
+        connections[ObjectIdentifier(connection)] = connection
+        return true
+    }
+
+    private func untrack(_ connection: NWConnection) {
+        lock.lock()
+        connections.removeValue(forKey: ObjectIdentifier(connection))
+        lock.unlock()
     }
 
     // MARK: Connections
 
     private func serve(_ connection: NWConnection) async {
         var buffer = Data()
-        defer { connection.cancel() }
+        defer {
+            untrack(connection)
+            connection.cancel()
+        }
         while true {
             do {
                 guard let request = try await readRequest(connection, buffer: &buffer) else { return }

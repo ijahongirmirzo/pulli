@@ -32,6 +32,21 @@ import Testing
         return URL(string: url)!
     }
 
+    @Test func theDriveStopsWhenTheLastAppLeaves() async throws {
+        let device = Self.phone()
+        let harness = try await Harness(devices: [device])
+        _ = try await harness.client.send(.setWatchingDevices(true))
+        let root = try await start(harness, device)
+        let (before, _, _) = try await request(root, "PROPFIND", headers: ["Depth": "1"])
+        #expect(before == 207)
+        // The app quits: nothing may keep opening the phone, so its USB session can go idle.
+        await harness.client.stop()
+        try await Task.sleep(for: .milliseconds(200))
+        await #expect(throws: (any Error).self) {
+            _ = try await request(root, "PROPFIND", headers: ["Depth": "1"])
+        }
+    }
+
     @Test func browsesAndReadsRanges() async throws {
         let device = Self.phone()
         let harness = try await Harness(devices: [device])

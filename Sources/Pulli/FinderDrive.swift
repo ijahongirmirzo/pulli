@@ -195,6 +195,8 @@ extension AppModel {
     func removeFinderLocation(_ deviceID: String) async {
         finderLocations.removeValue(forKey: deviceID)
         await FinderLocation.remove(deviceID: deviceID)
+        // The drive goes with it, so the helper can give the phone back to macOS and other apps.
+        _ = try? await client?.send(.stopDrive(deviceID: deviceID))
     }
 
     /// The phone left (or Pulli is quitting): take its drive out of Finder.

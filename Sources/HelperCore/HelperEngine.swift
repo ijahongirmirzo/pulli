@@ -106,6 +106,14 @@ public actor HelperEngine {
 
     public func disconnect(_ id: UUID) async {
         clients.removeValue(forKey: id)?.continuation.finish()
+        // No app left (it quit or crashed): its Finder drives go too. Finder and the File Provider
+        // extension keep asking a drive for folders, and every request opens the phone again, so a
+        // drive left running keeps the USB session from ever going idle and locks other apps out
+        // (Synki on 2026-12-07: "Pulli Is Using" the phone after Pulli had quit).
+        if clients.isEmpty, !drives.isEmpty {
+            try? journal.log(.notice, kind: "drive", message: "Pulli closed: stopped serving phones as Finder drives")
+            for deviceID in Array(drives.keys) { stopDrive(deviceID) }
+        }
         await updateWatching()
     }
 
