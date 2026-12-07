@@ -17,3 +17,6 @@ design/project/
 # scripts/make-app.sh output
 build/
 
+
+# App Review material (recordings, notes); kept out of the public repo
+app-review/
