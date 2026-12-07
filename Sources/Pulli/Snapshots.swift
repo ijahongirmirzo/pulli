@@ -99,6 +99,8 @@ enum Snapshots {
         // How long the phone stays unplugged; the finished screen's time and average include it.
         let unplugged: TimeInterval = 8
         let now = Date()
+        // PULLI_README_DENSITY=4: that many frames per step, for the trailer's smooth progress.
+        let density = Int(ProcessInfo.processInfo.environment["PULLI_README_DENSITY"] ?? "") ?? 1
 
         /// The Camera copy with `fraction` of its bytes on the Mac, files finished in order.
         func batch(_ fraction: Double, _ phase: BatchPhase, resumed: Bool = false) -> BatchSnapshot {
@@ -144,12 +146,12 @@ enum Snapshots {
         }
 
         var frames: [(String, AppModel)] = [("01-waiting", model(nil, connected: false)), ("02-ready", model(nil))]
-        for index in 0..<30 {
-            frames.append((String(format: "03-copying-%03d", index), model(batch(0.62 * Double(index) / 29, .copying))))
+        for index in 0..<(30 * density) {
+            frames.append((String(format: "03-copying-%03d", index), model(batch(0.62 * Double(index) / Double(30 * density - 1), .copying))))
         }
         frames.append(("04-unplugged", model(batch(0.62, .paused(.phoneDisconnected)), connected: false)))
-        for index in 0..<20 {
-            frames.append((String(format: "05-resuming-%03d", index), model(batch(0.62 + 0.38 * Double(index) / 19, .copying, resumed: true))))
+        for index in 0..<(20 * density) {
+            frames.append((String(format: "05-resuming-%03d", index), model(batch(0.62 + 0.38 * Double(index) / Double(20 * density - 1), .copying, resumed: true))))
         }
         frames.append(("06-done", model(batch(1, .completed, resumed: true))))
 

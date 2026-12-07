@@ -159,7 +159,7 @@ enum PhoneModel {
     }
 
     /// Where the drawing sits in the scene (scene units), and the USB port in the drawing's points.
-    private static let lift: CGFloat = 0.1
+    static let lift: CGFloat = 0.1
     private static let port = SIMD3<Double>(0, -140, 0)
 
     /// The phone itself (the node named "subject"), at its resting pose. It turns around its USB
@@ -240,7 +240,7 @@ enum PhoneModel {
         return subject
     }
 
-    private static var cableMaterial: SCNMaterial { Studio.plastic(NSColor(white: 0.93, alpha: 1), roughness: 0.45) }
+    static var cableMaterial: SCNMaterial { Studio.plastic(NSColor(white: 0.93, alpha: 1), roughness: 0.45) }
 
     /// A USB-C cable lying in front of the phone: a soft white lead in loose coils, and a plug at the far end with
     /// its oval metal tip toward you. Unplugged, the phone's end lies below the port, its tip
@@ -300,7 +300,7 @@ enum PhoneModel {
 
     /// A contact shadow: the cable's path drawn soft and dark on the desk where it touches it,
     /// fading out where the cable rises off it (up to the phone).
-    private static func deskShadow(_ points: [SIMD3<Double>]) -> SCNNode {
+    static func deskShadow(_ points: [SIMD3<Double>]) -> SCNNode {
         let flat = points.map { point -> SIMD3<Double> in
             let offset = point - deskOrigin
             return SIMD3(offset.x, simd_dot(offset, deskAcross), simd_dot(offset, deskUp) - 4)
@@ -348,7 +348,7 @@ enum PhoneModel {
     /// Loops of cable lying on the table (a plane leaning back from you), each a little to the
     /// right of the last and lying on top of it, as a real coil does. Angle 3π/2 is the loop's
     /// front, moving right.
-    private static func coil(center: SIMD3<Double>, radius: Double, from start: Double, turns: Double, spread: Double) -> [SIMD3<Double>] {
+    static func coil(center: SIMD3<Double>, radius: Double, from start: Double, turns: Double, spread: Double) -> [SIMD3<Double>] {
         let across = deskAcross, up = deskUp
         let step = Double.pi / 4
         return (0...Int((turns * 2 * .pi / step).rounded())).map { index in
@@ -359,7 +359,7 @@ enum PhoneModel {
 
     /// A smooth curve through `points` (centripetal Catmull-Rom: no kinks or overshoot where
     /// points bunch up).
-    private static func spline(_ points: [SIMD3<Double>], samples: Int = 12) -> [SIMD3<Double>] {
+    static func spline(_ points: [SIMD3<Double>], samples: Int = 12) -> [SIMD3<Double>] {
         let p = [2 * points[0] - points[1]] + points + [2 * points[points.count - 1] - points[points.count - 2]]
         func knot(_ t: Double, _ a: SIMD3<Double>, _ b: SIMD3<Double>) -> Double { t + max(simd_distance(a, b).squareRoot(), 1e-6) }
         var result: [SIMD3<Double>] = []
@@ -381,15 +381,15 @@ enum PhoneModel {
     }
 
     /// From the plug's back (where the lead goes in) to its metal tip.
-    private static let plugLength = 36.0
+    static let plugLength = 36.0
 
     /// A USB-C plug: a moulded body with round ends, then the thin oval metal shell with its dark
     /// opening. `back` is where the lead enters; the plug points along `toward`, lying flat.
-    private static func plug(at back: SIMD3<Double>, toward: SIMD3<Double>) -> SCNNode {
+    static func plug(at back: SIMD3<Double>, toward: SIMD3<Double>, up: SCNVector3 = SCNVector3(0, 1, 0)) -> SCNNode {
         let plug = SCNNode()
         plug.position = SCNVector3(back.x, back.y, back.z)
         let ahead = back + toward
-        plug.look(at: SCNVector3(ahead.x, ahead.y, ahead.z), up: SCNVector3(0, 1, 0), localFront: SCNVector3(0, 0, 1))
+        plug.look(at: SCNVector3(ahead.x, ahead.y, ahead.z), up: up, localFront: SCNVector3(0, 0, 1))
 
         let body = SCNNode(geometry: Studio.slab(Studio.stadium(width: 20, height: 11), depth: 26, bevel: 3.5))
         body.geometry?.materials = [cableMaterial]
