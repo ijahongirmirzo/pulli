@@ -108,13 +108,23 @@ extension AppModel {
         Task { await copyPicks() }
     }
 
+    /// Where "already on my Mac" looks, for the screens that explain it.
+#if PULLI_APP_STORE
+    static let duplicatePlaces = "the destination folder"
+#else
+    static let duplicatePlaces = "Pictures and the destination"
+#endif
+
     func findDuplicates(deviceID: String, storageID: UInt32, paths: [String]) async -> [DuplicateMatch] {
         guard let client, !paths.isEmpty else { return [] }
-        let pictures = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Pictures").path
-        let folders = Array(Set([destination, pictures]))
 #if PULLI_APP_STORE
+        // The App Sandbox gives Pulli no access to Pictures: only the destination is searched.
+        let folders = [destination]
         SandboxBookmark.shared.startAccessing(path: destination)
         defer { SandboxBookmark.shared.stopAccessing(path: destination) }
+#else
+        let pictures = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Pictures").path
+        let folders = Array(Set([destination, pictures]))
 #endif
         guard case .duplicates(let matches)? = try? await client.send(
             .findDuplicates(deviceID: deviceID, storageID: storageID, paths: paths, macFolders: folders), timeout: .seconds(600)) else { return [] }

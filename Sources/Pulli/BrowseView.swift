@@ -794,7 +794,7 @@ struct BrowseView: View {
             Gem(form: .disc, palette: .green, symbol: "square.on.square", size: 38)
             VStack(alignment: .leading, spacing: 2) {
                 Text("\(onMac.count.formatted()) of \(files.formatted()) are already on your Mac").font(.pulli(14, .semibold))
-                Text("Found by content in Pictures and the destination, even under other names (\(Format.bytes(bytes))). They are left unticked.")
+                Text("Found by content in \(AppModel.duplicatePlaces), even under other names (\(Format.bytes(bytes))). They are left unticked.")
                     .font(.pulli(12.5)).foregroundStyle(tone.t2).lineLimit(2)
             }
             Spacer()

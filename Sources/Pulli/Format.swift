@@ -39,7 +39,8 @@ enum Format {
 
     /// "Downloads › myGalaxy" for a folder under the home folder.
     static func place(_ path: String) -> String {
-        let home = NSHomeDirectory()
+        // The real home folder: in the App Sandbox NSHomeDirectory() is the app's container.
+        let home = getpwuid(getuid()).flatMap { String(validatingCString: $0.pointee.pw_dir) } ?? NSHomeDirectory()
         var shown = path
         if shown.hasPrefix(home + "/") { shown = String(shown.dropFirst(home.count + 1)) }
         else if shown.hasPrefix("/Volumes/") { shown = String(shown.dropFirst("/Volumes/".count)) }

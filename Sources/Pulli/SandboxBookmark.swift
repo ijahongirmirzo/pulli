@@ -1,6 +1,7 @@
 import Foundation
 
-/// Manages security-scoped bookmarks for folders chosen outside ~/Downloads.
+/// Security-scoped bookmarks for the folders the user chose: the App Sandbox lets Pulli write
+/// nowhere else, not even Downloads.
 @MainActor
 final class SandboxBookmark {
     static let shared = SandboxBookmark()
@@ -18,14 +19,15 @@ final class SandboxBookmark {
         defaults.set(data, forKey: keyPrefix + url.path)
     }
 
-    /// Starts accessing the security-scoped bookmark for `path` if outside ~/Downloads.
+    /// Whether the user chose this folder (so Pulli may write to it).
+    func hasBookmark(for path: String) -> Bool {
+        defaults.data(forKey: keyPrefix + path) != nil
+    }
+
+    /// Starts accessing the security-scoped bookmark for `path`.
     /// Returns true if access was successfully started.
     @discardableResult
     func startAccessing(path: String) -> Bool {
-        let downloads = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Downloads").path
-        if path == downloads || path.hasPrefix(downloads + "/") {
-            return true
-        }
         if let existing = activeURLs[path] {
             activeURLs[path] = (existing.url, existing.count + 1)
             return true
@@ -49,10 +51,6 @@ final class SandboxBookmark {
 
     /// Stops accessing the security-scoped resource when finished.
     func stopAccessing(path: String) {
-        let downloads = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Downloads").path
-        if path == downloads || path.hasPrefix(downloads + "/") {
-            return
-        }
         guard let existing = activeURLs[path] else { return }
         if existing.count > 1 {
             activeURLs[path] = (existing.url, existing.count - 1)

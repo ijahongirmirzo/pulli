@@ -580,7 +580,8 @@ final class AppModel {
         if let destinationOverride { return destinationOverride }
         if let saved = state.settings.defaultDestination { return saved }
 #if PULLI_APP_STORE
-        return FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Downloads/Pulli").path
+        // Shown until the first copy asks for a folder (the App Sandbox allows no default).
+        return FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Downloads").path
 #else
         // Downloads › the phone's name, until another folder is chosen in Settings.
         let name = (device?.name ?? "Phone").replacingOccurrences(of: "/", with: "-")
@@ -791,9 +792,11 @@ final class AppModel {
     @discardableResult
     func copy(paths: [String], storageID: UInt32? = nil, destination explicit: String? = nil, navigate: Bool = true) async -> Int64? {
         guard let client, let device, let storage = storageID ?? device.storages.first?.id else { return nil }
-        let dest = explicit ?? destination
 #if PULLI_APP_STORE
+        guard let dest = explicit ?? chosenDestination() else { return nil }
         SandboxBookmark.shared.startAccessing(path: dest)
+#else
+        let dest = explicit ?? destination
 #endif
         let request = CreateBatchRequest(deviceID: device.id, storageID: storage, paths: paths, destinationPath: dest,
                                          organize: explicit == nil ? state.settings.organize : nil)
@@ -911,6 +914,30 @@ final class AppModel {
             destinationOverride = url.path
         }
     }
+
+#if PULLI_APP_STORE
+    /// Where this copy goes. The App Sandbox lets Pulli write only to folders the user chose, so
+    /// the first copy asks once (starting in Downloads) and keeps the answer as the default.
+    /// Nil if the user cancelled.
+    private func chosenDestination() -> String? {
+        if SandboxBookmark.shared.hasBookmark(for: destination) { return destination }
+        let panel = NSOpenPanel()
+        panel.canChooseDirectories = true
+        panel.canChooseFiles = false
+        panel.canCreateDirectories = true
+        panel.prompt = "Copy Here"
+        panel.message = "Choose where Pulli saves your photos and videos. You can change it later in Settings."
+        panel.directoryURL = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Downloads")
+        guard panel.runModal() == .OK, let url = panel.url else { return nil }
+        SandboxBookmark.shared.saveBookmark(for: url)
+        destinationOverride = nil
+        var settings = state.settings
+        settings.defaultDestination = url.path
+        state.settings = settings
+        Task { await update(settings) }
+        return url.path
+    }
+#endif
 
     func showInFinder(_ path: String) {
 #if PULLI_APP_STORE

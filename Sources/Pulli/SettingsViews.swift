@@ -79,7 +79,7 @@ private struct GeneralSettings: View {
                 Row(title: "Copy to", detail: "Where new copies go unless you choose another folder.", divider: false) {
                     Button { chooseDefault() } label: {
 #if PULLI_APP_STORE
-                        Label(model.state.settings.defaultDestination.map(Format.place) ?? "Downloads › Pulli", systemImage: "folder")
+                        Label(model.state.settings.defaultDestination.map(Format.place) ?? "Asked at your first copy", systemImage: "folder")
 #else
                         Label(model.state.settings.defaultDestination.map(Format.place) ?? "Downloads › phone name", systemImage: "folder")
 #endif
@@ -93,7 +93,7 @@ private struct GeneralSettings: View {
                     }
                     .labelsHidden().fixedSize()
                 }
-                Row(title: "Skip files already on my Mac", detail: "Found by content in Pictures and the destination, even under other names.") {
+                Row(title: "Skip files already on my Mac", detail: "Found by content in \(AppModel.duplicatePlaces), even under other names.") {
                     Toggle("", isOn: $skipDuplicates).labelsHidden().toggleStyle(.switch).tint(.accent)
                 }
                 Row(title: "When a file already exists", detail: "Same size and date means it is already there.") {
