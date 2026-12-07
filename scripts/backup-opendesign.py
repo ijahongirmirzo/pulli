@@ -43,7 +43,7 @@ FOLDER = "Pulli-App-Design/"
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "design" / "boards"
 META = OUT / "_opendesign"
-# Files the export generates itself; ours live in design/PULLI-DESIGN-RULES.md, so they are left out.
+# Files the export generates itself; the design rules live in OpenDesign's design-notes/, so they are left out.
 GENERATED = {"DESIGN-HANDOFF.md", "DESIGN-MANIFEST.json"}
 
 

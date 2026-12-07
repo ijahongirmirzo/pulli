@@ -1,13 +1,10 @@
 # Screen designs
 
-Since 2026-12-07 the design lives in the owner's self-hosted OpenDesign
-(private; the scripts read its address from `OPENDESIGN_URL` or a local `.opendesign-url`), project **Pulli Design**, with the boards in
-`Pulli-App-Design/` and `Canvas.html` as the overview of every board. `design/boards/` is its backup
-(refresh it with `python3 scripts/backup-opendesign.py` after every change there), and
-[PULLI-DESIGN-RULES.md](PULLI-DESIGN-RULES.md) holds the rules for every design agent.
-
-Before that it lived in Claude Design: https://claude.ai/artifact/UmB43eUd97GB4pMNNtHrzX (private to the
-owner), which is kept as the earlier source.
+Since 2026-12-07 the design lives in the owner's self-hosted OpenDesign (private; the scripts read its
+address from `OPENDESIGN_URL` or a local `.opendesign-url`), project **Pulli Design**, with the boards in
+`Pulli-App-Design/` and `Canvas.html` as the overview of every board. `design/boards/` is its backup:
+refresh it with `python3 scripts/backup-opendesign.py` after every change there. Before that the design
+lived in a private Claude Design canvas.
 
 `generate.py [existing canvas.json]` produced the first passes of artboards (`project/*.dc.html` and
 `project/canvas.json`, keeping the editor's keys from the existing index when given). Output goes to
