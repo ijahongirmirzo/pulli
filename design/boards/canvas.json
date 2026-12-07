@@ -1,0 +1,897 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Browse.dc.html": {
+      "h": 720,
+      "radius": 16,
+      "title": "Browse and choose · dark",
+      "w": 1120,
+      "x": 0,
+      "y": 3160
+    },
+    "BrowseLight.dc.html": {
+      "h": 720,
+      "radius": 16,
+      "title": "Browse and choose · light",
+      "w": 1120,
+      "x": 0,
+      "y": 4040
+    },
+    "Busy.dc.html": {
+      "h": 720,
+      "radius": 16,
+      "title": "Another app has the phone · dark",
+      "w": 1120,
+      "x": 3600,
+      "y": 1140
+    },
+    "BusyLight.dc.html": {
+      "h": 720,
+      "radius": 16,
+      "title": "Another app has the phone · light",
+      "w": 1120,
+      "x": 3600,
+      "y": 2020
+    },
+    "Copying.dc.html": {
+      "h": 720,
+      "radius": 16,
+      "title": "Copying · dark",
+      "w": 1120,
+      "x": 1200,
+      "y": 3160
+    },
+    "CopyingLight.dc.html": {
+      "h": 720,
+      "radius": 16,
+      "title": "Copying · light",
+      "w": 1120,
+      "x": 1200,
+      "y": 4040
+    },
+    "Desktop.dc.html": {
+      "h": 720,
+      "radius": 16,
+      "title": "Notifications · widgets · Shortcuts · dark",
+      "w": 1120,
+      "x": 0,
+      "y": 11940
+    },
+    "DesktopLight.dc.html": {
+      "h": 720,
+      "radius": 16,
+      "title": "Notifications · widgets · Shortcuts · light",
+      "w": 1120,
+      "x": 0,
+      "y": 12820
+    },
+    "Done.dc.html": {
+      "h": 720,
+      "radius": 16,
+      "title": "Done · dark",
+      "w": 1120,
+      "x": 3600,
+      "y": 3160
+    },
+    "DoneLight.dc.html": {
+      "h": 720,
+      "radius": 16,
+      "title": "Done · light",
+      "w": 1120,
+      "x": 3600,
+      "y": 4040
+    },
+    "Duplicates.dc.html": {
+      "h": 720,
+      "radius": 16,
+      "title": "Duplicate finder · dark",
+      "w": 1120,
+      "x": 1200,
+      "y": 7900
+    },
+    "DuplicatesLight.dc.html": {
+      "h": 720,
+      "radius": 16,
+      "title": "Duplicate finder · light",
+      "w": 1120,
+      "x": 1200,
+      "y": 8780
+    },
+    "FreeUpConfirm.dc.html": {
+      "h": 720,
+      "radius": 16,
+      "title": "Free up space · 2 confirm · dark",
+      "w": 1120,
+      "x": 2400,
+      "y": 9920
+    },
+    "FreeUpConfirmLight.dc.html": {
+      "h": 720,
+      "radius": 16,
+      "title": "Free up space · 2 confirm · light",
+      "w": 1120,
+      "x": 2400,
+      "y": 10800
+    },
+    "FreeUpDone.dc.html": {
+      "h": 720,
+      "radius": 16,
+      "title": "Free up space · 3 summary · dark",
+      "w": 1120,
+      "x": 3600,
+      "y": 9920
+    },
+    "FreeUpDoneLight.dc.html": {
+      "h": 720,
+      "radius": 16,
+      "title": "Free up space · 3 summary · light",
+      "w": 1120,
+      "x": 3600,
+      "y": 10800
+    },
+    "FreeUpVerify.dc.html": {
+      "h": 720,
+      "radius": 16,
+      "title": "Free up space · 1 check · dark",
+      "w": 1120,
+      "x": 1200,
+      "y": 9920
+    },
+    "FreeUpVerifyLight.dc.html": {
+      "h": 720,
+      "radius": 16,
+      "title": "Free up space · 1 check · light",
+      "w": 1120,
+      "x": 1200,
+      "y": 10800
+    },
+    "Guide.dc.html": {
+      "h": 720,
+      "radius": 16,
+      "title": "Locked or Charging only · dark",
+      "w": 1120,
+      "x": 2400,
+      "y": 1140
+    },
+    "GuideLight.dc.html": {
+      "h": 720,
+      "radius": 16,
+      "title": "Locked or Charging only · light",
+      "w": 1120,
+      "x": 2400,
+      "y": 2020
+    },
+    "History.dc.html": {
+      "h": 720,
+      "radius": 16,
+      "title": "History · dark",
+      "w": 1120,
+      "x": 4800,
+      "y": 3160
+    },
+    "HistoryLight.dc.html": {
+      "h": 720,
+      "radius": 16,
+      "title": "History · light",
+      "w": 1120,
+      "x": 4800,
+      "y": 4040
+    },
+    "Intro1.dc.html": {
+      "h": 720,
+      "radius": 16,
+      "title": "Introduction · light gathers",
+      "w": 1120,
+      "x": 0,
+      "y": 0
+    },
+    "Intro2.dc.html": {
+      "h": 720,
+      "radius": 16,
+      "title": "Introduction · the mark lands",
+      "w": 1120,
+      "x": 1200,
+      "y": 0
+    },
+    "Intro3.dc.html": {
+      "h": 720,
+      "radius": 16,
+      "title": "Introduction · Get Started",
+      "w": 1120,
+      "x": 2400,
+      "y": 0
+    },
+    "Log.dc.html": {
+      "h": 460,
+      "radius": 14,
+      "title": "Activity log · dark",
+      "w": 900,
+      "x": 2620,
+      "y": 5180
+    },
+    "LogLight.dc.html": {
+      "h": 460,
+      "radius": 14,
+      "title": "Activity log · light",
+      "w": 900,
+      "x": 2620,
+      "y": 5940
+    },
+    "Main.dc.html": {
+      "h": 720,
+      "radius": 16,
+      "title": "Welcome (no phone yet) · dark",
+      "w": 1120,
+      "x": 0,
+      "y": 1140
+    },
+    "MainLight.dc.html": {
+      "h": 720,
+      "radius": 16,
+      "title": "Welcome (no phone yet) · light",
+      "w": 1120,
+      "x": 0,
+      "y": 2020
+    },
+    "MenuBar.dc.html": {
+      "h": 580,
+      "radius": 18,
+      "title": "Menu bar extra · dark",
+      "w": 380,
+      "x": 0,
+      "y": 5180
+    },
+    "MenuBarLight.dc.html": {
+      "h": 580,
+      "radius": 18,
+      "title": "Menu bar extra · light",
+      "w": 380,
+      "x": 0,
+      "y": 5940
+    },
+    "Messaging.dc.html": {
+      "h": 720,
+      "radius": 16,
+      "title": "Messaging-app media cards · dark",
+      "w": 1120,
+      "x": 3600,
+      "y": 7900
+    },
+    "MessagingLight.dc.html": {
+      "h": 720,
+      "radius": 16,
+      "title": "Messaging-app media cards · light",
+      "w": 1120,
+      "x": 3600,
+      "y": 8780
+    },
+    "Overview.dc.html": {
+      "h": 720,
+      "radius": 16,
+      "title": "Phone ready (cards, cable advice) · dark",
+      "w": 1120,
+      "x": 1200,
+      "y": 1140
+    },
+    "OverviewLight.dc.html": {
+      "h": 720,
+      "radius": 16,
+      "title": "Phone ready (cards, cable advice) · light",
+      "w": 1120,
+      "x": 1200,
+      "y": 2020
+    },
+    "Paused.dc.html": {
+      "h": 720,
+      "radius": 16,
+      "title": "Paused (phone unplugged) · dark",
+      "w": 1120,
+      "x": 2400,
+      "y": 3160
+    },
+    "PausedLight.dc.html": {
+      "h": 720,
+      "radius": 16,
+      "title": "Paused (phone unplugged) · light",
+      "w": 1120,
+      "x": 2400,
+      "y": 4040
+    },
+    "QuickLook.dc.html": {
+      "h": 720,
+      "radius": 16,
+      "title": "Previews, multi-select, Quick Look · dark",
+      "w": 1120,
+      "x": 0,
+      "y": 7900
+    },
+    "QuickLookLight.dc.html": {
+      "h": 720,
+      "radius": 16,
+      "title": "Previews, multi-select, Quick Look · light",
+      "w": 1120,
+      "x": 0,
+      "y": 8780
+    },
+    "Settings.dc.html": {
+      "h": 600,
+      "radius": 14,
+      "title": "Settings · General · dark",
+      "w": 640,
+      "x": 460,
+      "y": 5180
+    },
+    "SettingsAdvanced.dc.html": {
+      "h": 600,
+      "radius": 14,
+      "title": "Settings · Advanced · dark",
+      "w": 640,
+      "x": 1900,
+      "y": 5180
+    },
+    "SettingsAdvancedLight.dc.html": {
+      "h": 600,
+      "radius": 14,
+      "title": "Settings · Advanced · light",
+      "w": 640,
+      "x": 1900,
+      "y": 5940
+    },
+    "SettingsLight.dc.html": {
+      "h": 600,
+      "radius": 14,
+      "title": "Settings · General · light",
+      "w": 640,
+      "x": 460,
+      "y": 5940
+    },
+    "SettingsOrganise.dc.html": {
+      "h": 640,
+      "radius": 14,
+      "title": "Settings · organise, duplicates, notifications · dark",
+      "w": 640,
+      "x": 1200,
+      "y": 11940
+    },
+    "SettingsOrganiseLight.dc.html": {
+      "h": 640,
+      "radius": 14,
+      "title": "Settings · organise, duplicates, notifications · light",
+      "w": 640,
+      "x": 1200,
+      "y": 12820
+    },
+    "SettingsSounds.dc.html": {
+      "h": 600,
+      "radius": 14,
+      "title": "Settings · Sounds · dark",
+      "w": 640,
+      "x": 1180,
+      "y": 5180
+    },
+    "SettingsSoundsLight.dc.html": {
+      "h": 600,
+      "radius": 14,
+      "title": "Settings · Sounds · light",
+      "w": 640,
+      "x": 1180,
+      "y": 5940
+    },
+    "Sounds.dc.html": {
+      "h": 520,
+      "is_interactive": true,
+      "radius": 14,
+      "title": "Sound design (Play to hear)",
+      "w": 900,
+      "x": 0,
+      "y": 6960
+    },
+    "StorageMap.dc.html": {
+      "h": 720,
+      "radius": 16,
+      "title": "Phone storage map · dark",
+      "w": 1120,
+      "x": 0,
+      "y": 9920
+    },
+    "StorageMapLight.dc.html": {
+      "h": 720,
+      "radius": 16,
+      "title": "Phone storage map · light",
+      "w": 1120,
+      "x": 0,
+      "y": 10800
+    },
+    "Upload.dc.html": {
+      "h": 720,
+      "radius": 16,
+      "title": "Mac → phone (drag and drop) · dark",
+      "w": 1120,
+      "x": 2400,
+      "y": 7900
+    },
+    "UploadLight.dc.html": {
+      "h": 720,
+      "radius": 16,
+      "title": "Mac → phone (drag and drop) · light",
+      "w": 1120,
+      "x": 2400,
+      "y": 8780
+    },
+    "PhoneSDCard.dc.html": {
+      "h": 720,
+      "radius": 16,
+      "title": "Phone ready with SD card · dark",
+      "w": 1120,
+      "x": 0,
+      "y": 13960
+    },
+    "BrowseSDCard.dc.html": {
+      "h": 720,
+      "radius": 16,
+      "title": "Browse the SD card (storage menu open) · dark",
+      "w": 1120,
+      "x": 1200,
+      "y": 13960
+    },
+    "StorageMapSDCard.dc.html": {
+      "h": 720,
+      "radius": 16,
+      "title": "Storage map of the SD card · dark",
+      "w": 1120,
+      "x": 2400,
+      "y": 13960
+    },
+    "FinderStorages.dc.html": {
+      "h": 720,
+      "radius": 16,
+      "title": "Finder with two storages · dark",
+      "w": 1120,
+      "x": 3600,
+      "y": 13960
+    },
+    "PhoneSDCardLight.dc.html": {
+      "h": 720,
+      "radius": 16,
+      "title": "Phone ready with SD card · light",
+      "w": 1120,
+      "x": 0,
+      "y": 14840
+    },
+    "BrowseSDCardLight.dc.html": {
+      "h": 720,
+      "radius": 16,
+      "title": "Browse the SD card (storage menu open) · light",
+      "w": 1120,
+      "x": 1200,
+      "y": 14840
+    },
+    "StorageMapSDCardLight.dc.html": {
+      "h": 720,
+      "radius": 16,
+      "title": "Storage map of the SD card · light",
+      "w": 1120,
+      "x": 2400,
+      "y": 14840
+    },
+    "FinderStoragesLight.dc.html": {
+      "h": 720,
+      "radius": 16,
+      "title": "Finder with two storages · light",
+      "w": 1120,
+      "x": 3600,
+      "y": 14840
+    },
+    "OpeningPhone.dc.html": {
+      "h": 720,
+      "radius": 16,
+      "title": "Opening the phone · dark",
+      "w": 1120,
+      "x": 0,
+      "y": 15980
+    },
+    "HolderApp.dc.html": {
+      "h": 720,
+      "radius": 16,
+      "title": "Google Drive may be holding the phone · dark",
+      "w": 1120,
+      "x": 1200,
+      "y": 15980
+    },
+    "FinderOffNote.dc.html": {
+      "h": 720,
+      "radius": 16,
+      "title": "Finder location switched off · dark",
+      "w": 1120,
+      "x": 2400,
+      "y": 15980
+    },
+    "OpeningPhoneLight.dc.html": {
+      "h": 720,
+      "radius": 16,
+      "title": "Opening the phone · light",
+      "w": 1120,
+      "x": 0,
+      "y": 16860
+    },
+    "HolderAppLight.dc.html": {
+      "h": 720,
+      "radius": 16,
+      "title": "Google Drive may be holding the phone · light",
+      "w": 1120,
+      "x": 1200,
+      "y": 16860
+    },
+    "FinderOffNoteLight.dc.html": {
+      "h": 720,
+      "radius": 16,
+      "title": "Finder location switched off · light",
+      "w": 1120,
+      "x": 2400,
+      "y": 16860
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-09-27T11:28:54Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "notes": {
+    "features": {
+      "fill": "purple",
+      "size": 24,
+      "text": "Pass 5, new features:\n• Previews: the phone's own thumbnails (MTP GetThumb, ~40 ms each); Finder icons for other files; drag, ⌘- and ⇧-click selection; Space opens Quick Look.\n• Duplicates: files already on the Mac (by content, any name) are marked and left unticked.\n• Mac → phone: drop files on a folder, or Add from Mac.\n• App media: WhatsApp, Telegram and Instagram folders as cards.\n• Storage map: what fills the phone, as tiles; copy any tile.\n• Free up space: check every copy against the phone byte for byte, then a clear confirmation, then a summary. The only feature that deletes.\n• Notifications, desktop widgets, Shortcuts actions, and copies organised by year and month.",
+      "w": 460,
+      "x": 6040,
+      "y": 7900
+    },
+    "font": {
+      "fill": "gray",
+      "size": 24,
+      "text": "Type: Plus Jakarta Sans (SIL Open Font License), bundled with the app. The introduction always plays in the dark teal scene, once, on first launch.",
+      "w": 460,
+      "x": 6040,
+      "y": 4000
+    },
+    "intro": {
+      "fill": "teal",
+      "size": 24,
+      "text": "Pulli, design pass 4: immersive, in the spirit of CleanMyMac.\n\n• Each section has its own colour scene: teal for the phone, blue while copying, amber when paused, green when done, violet for history.\n• A labelled sidebar on the welcome screen; everywhere else it folds into an icon rail with live status (a pie on Copies, a dot on Needs attention).\n• Big glossy artwork (Pulli's own), frosted glass panels and result cards, and one round glowing action button.\n• Cable advice: the phone screen has a cable card (USB 2 now, 3× faster with USB 3, time saved); Choose, Copying and the menu bar repeat it in one line.\n\nEvery screen in dark (top row) and light (row below); Theme and accent switches in Tweaks.",
+      "w": 460,
+      "x": 6040,
+      "y": 0
+    },
+    "motion": {
+      "fill": "blue",
+      "size": 24,
+      "text": "Motion (SwiftUI):\n• The scene colour cross-fades between sections (teal → blue → green).\n• The round Copy button morphs into the progress ring around the phone.\n• Numbers animate; files tick off one by one.\n• Unplugging turns the scene amber and the phone's cable drops away.\n• The artwork floats gently (a few points, slow).\n• Reduce Motion: cross-fades only. Reduce Transparency: solid panels.",
+      "w": 460,
+      "x": 6040,
+      "y": 2200
+    },
+    "row1": {
+      "kind": "title1",
+      "maxW": 6000,
+      "text": "0 · Introduction (first launch only)",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "row1-dark": {
+      "bold": true,
+      "fill": "gray",
+      "size": 72,
+      "text": "Dark",
+      "w": 360,
+      "x": -440,
+      "y": 0
+    },
+    "row2": {
+      "kind": "title1",
+      "maxW": 6000,
+      "text": "1 · Connect",
+      "w": 240,
+      "x": 0,
+      "y": 840
+    },
+    "row2-dark": {
+      "bold": true,
+      "fill": "gray",
+      "size": 72,
+      "text": "Dark",
+      "w": 360,
+      "x": -440,
+      "y": 1140
+    },
+    "row2-light": {
+      "bold": true,
+      "fill": "blue",
+      "size": 72,
+      "text": "Light",
+      "w": 360,
+      "x": -440,
+      "y": 2020
+    },
+    "row3": {
+      "kind": "title1",
+      "maxW": 6000,
+      "text": "2 · Choose, copy, pause, done, history",
+      "w": 240,
+      "x": 0,
+      "y": 2860
+    },
+    "row3-dark": {
+      "bold": true,
+      "fill": "gray",
+      "size": 72,
+      "text": "Dark",
+      "w": 360,
+      "x": -440,
+      "y": 3160
+    },
+    "row3-light": {
+      "bold": true,
+      "fill": "blue",
+      "size": 72,
+      "text": "Light",
+      "w": 360,
+      "x": -440,
+      "y": 4040
+    },
+    "row4": {
+      "kind": "title1",
+      "maxW": 6000,
+      "text": "3 · Menu bar, settings, activity",
+      "w": 240,
+      "x": 0,
+      "y": 4880
+    },
+    "row4-dark": {
+      "bold": true,
+      "fill": "gray",
+      "size": 72,
+      "text": "Dark",
+      "w": 360,
+      "x": -440,
+      "y": 5180
+    },
+    "row4-light": {
+      "bold": true,
+      "fill": "blue",
+      "size": 72,
+      "text": "Light",
+      "w": 360,
+      "x": -440,
+      "y": 5940
+    },
+    "row5": {
+      "kind": "title1",
+      "maxW": 6000,
+      "text": "4 · Sound",
+      "w": 240,
+      "x": 0,
+      "y": 6660
+    },
+    "row5-dark": {
+      "bold": true,
+      "fill": "gray",
+      "size": 72,
+      "text": "Dark",
+      "w": 360,
+      "x": -440,
+      "y": 6960
+    },
+    "row6": {
+      "kind": "title1",
+      "maxW": 6000,
+      "text": "5 · Browse: previews, Quick Look, duplicates, Mac → phone, app media",
+      "w": 240,
+      "x": 0,
+      "y": 7600
+    },
+    "row6-dark": {
+      "bold": true,
+      "fill": "gray",
+      "size": 72,
+      "text": "Dark",
+      "w": 360,
+      "x": -440,
+      "y": 7900
+    },
+    "row6-light": {
+      "bold": true,
+      "fill": "blue",
+      "size": 72,
+      "text": "Light",
+      "w": 360,
+      "x": -440,
+      "y": 8780
+    },
+    "row7": {
+      "kind": "title1",
+      "maxW": 6000,
+      "text": "6 · Storage map and freeing up space",
+      "w": 240,
+      "x": 0,
+      "y": 9620
+    },
+    "row7-dark": {
+      "bold": true,
+      "fill": "gray",
+      "size": 72,
+      "text": "Dark",
+      "w": 360,
+      "x": -440,
+      "y": 9920
+    },
+    "row7-light": {
+      "bold": true,
+      "fill": "blue",
+      "size": 72,
+      "text": "Light",
+      "w": 360,
+      "x": -440,
+      "y": 10800
+    },
+    "row8": {
+      "kind": "title1",
+      "maxW": 6000,
+      "text": "7 · Notifications, widgets, Shortcuts, organising",
+      "w": 240,
+      "x": 0,
+      "y": 11640
+    },
+    "row8-dark": {
+      "bold": true,
+      "fill": "gray",
+      "size": 72,
+      "text": "Dark",
+      "w": 360,
+      "x": -440,
+      "y": 11940
+    },
+    "row8-light": {
+      "bold": true,
+      "fill": "blue",
+      "size": 72,
+      "text": "Light",
+      "w": 360,
+      "x": -440,
+      "y": 12820
+    },
+    "sound": {
+      "fill": "purple",
+      "size": 24,
+      "text": "Sound: open the board in Play mode and press Play on each card. Synthesised live here; the app ships the same recipes rendered to short audio files, so there is nothing licensed.",
+      "w": 420,
+      "x": 980,
+      "y": 6960
+    },
+    "row9": {
+      "kind": "title1",
+      "maxW": 6000,
+      "text": "8 · SD card and second storage",
+      "w": 240,
+      "x": 0,
+      "y": 13660
+    },
+    "row9-dark": {
+      "bold": true,
+      "fill": "gray",
+      "size": 72,
+      "text": "Dark",
+      "w": 360,
+      "x": -440,
+      "y": 13960
+    },
+    "row9-light": {
+      "bold": true,
+      "fill": "blue",
+      "size": 72,
+      "text": "Light",
+      "w": 360,
+      "x": -440,
+      "y": 14840
+    },
+    "row10": {
+      "kind": "title1",
+      "maxW": 6000,
+      "text": "9 · Opening, an app holding the phone, Finder switched off",
+      "w": 240,
+      "x": 0,
+      "y": 15680
+    },
+    "row10-dark": {
+      "bold": true,
+      "fill": "gray",
+      "size": 72,
+      "text": "Dark",
+      "w": 360,
+      "x": -440,
+      "y": 15980
+    },
+    "row10-light": {
+      "bold": true,
+      "fill": "blue",
+      "size": 72,
+      "text": "Light",
+      "w": 360,
+      "x": -440,
+      "y": 16860
+    }
+  },
+  "order": [
+    "Intro1.dc.html",
+    "Intro2.dc.html",
+    "Intro3.dc.html",
+    "Main.dc.html",
+    "Overview.dc.html",
+    "Guide.dc.html",
+    "Busy.dc.html",
+    "MainLight.dc.html",
+    "OverviewLight.dc.html",
+    "GuideLight.dc.html",
+    "BusyLight.dc.html",
+    "Browse.dc.html",
+    "Copying.dc.html",
+    "Paused.dc.html",
+    "Done.dc.html",
+    "History.dc.html",
+    "BrowseLight.dc.html",
+    "CopyingLight.dc.html",
+    "PausedLight.dc.html",
+    "DoneLight.dc.html",
+    "HistoryLight.dc.html",
+    "MenuBar.dc.html",
+    "Settings.dc.html",
+    "SettingsSounds.dc.html",
+    "SettingsAdvanced.dc.html",
+    "Log.dc.html",
+    "MenuBarLight.dc.html",
+    "SettingsLight.dc.html",
+    "SettingsSoundsLight.dc.html",
+    "SettingsAdvancedLight.dc.html",
+    "LogLight.dc.html",
+    "Sounds.dc.html",
+    "QuickLook.dc.html",
+    "Duplicates.dc.html",
+    "Upload.dc.html",
+    "Messaging.dc.html",
+    "QuickLookLight.dc.html",
+    "DuplicatesLight.dc.html",
+    "UploadLight.dc.html",
+    "MessagingLight.dc.html",
+    "StorageMap.dc.html",
+    "FreeUpVerify.dc.html",
+    "FreeUpConfirm.dc.html",
+    "FreeUpDone.dc.html",
+    "StorageMapLight.dc.html",
+    "FreeUpVerifyLight.dc.html",
+    "FreeUpConfirmLight.dc.html",
+    "FreeUpDoneLight.dc.html",
+    "Desktop.dc.html",
+    "SettingsOrganise.dc.html",
+    "DesktopLight.dc.html",
+    "SettingsOrganiseLight.dc.html",
+    "PhoneSDCard.dc.html",
+    "BrowseSDCard.dc.html",
+    "StorageMapSDCard.dc.html",
+    "FinderStorages.dc.html",
+    "PhoneSDCardLight.dc.html",
+    "BrowseSDCardLight.dc.html",
+    "StorageMapSDCardLight.dc.html",
+    "FinderStoragesLight.dc.html",
+    "OpeningPhone.dc.html",
+    "HolderApp.dc.html",
+    "FinderOffNote.dc.html",
+    "OpeningPhoneLight.dc.html",
+    "HolderAppLight.dc.html",
+    "FinderOffNoteLight.dc.html"
+  ],
+  "pages": [],
+  "title": "Pulli - App Design"
+}

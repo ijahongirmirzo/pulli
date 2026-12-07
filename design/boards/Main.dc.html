@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pulli: welcome</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:transparent;font-family:"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font-family:inherit}
+.relay-dark{--t1:#FFFFFF;--t2:rgba(255,255,255,0.78);--t3:rgba(255,255,255,0.62);--panel-hi:rgba(255,255,255,0.17);--panel-lo:rgba(255,255,255,0.05);--panel-border:rgba(255,255,255,0.18);--panel-shadow:0 1px 0 rgba(255,255,255,0.20) inset, 0 24px 60px rgba(0,0,0,0.28);--pill:rgba(255,255,255,0.16);--pill-border:rgba(255,255,255,0.24);--sel:rgba(255,255,255,0.16);--track:rgba(255,255,255,0.18);--sep:rgba(255,255,255,0.12);--row:rgba(255,255,255,0.045);--amber:#FFC873;--amber-bg:rgba(255,176,60,0.20);--green:#8CF5AE;--green-bg:rgba(80,220,120,0.18);--coral:#FF9C8C;--check-bg:rgba(255,255,255,0.92);--check-ink:#0B3B40;--sheet:#18323F;--white-pill:#FFFFFF;--white-pill-ink:#0B1D26}.relay-light{--t1:#0B1D26;--t2:rgba(11,29,38,0.76);--t3:rgba(11,29,38,0.64);--panel-hi:rgba(255,255,255,0.78);--panel-lo:rgba(255,255,255,0.40);--panel-border:rgba(255,255,255,0.90);--panel-shadow:0 1px 0 rgba(255,255,255,0.95) inset, 0 24px 60px rgba(20,50,70,0.14);--pill:rgba(255,255,255,0.72);--pill-border:rgba(11,29,38,0.10);--sel:rgba(255,255,255,0.70);--track:rgba(11,29,38,0.12);--sep:rgba(11,29,38,0.10);--row:rgba(255,255,255,0.35);--amber:#8A4F00;--amber-bg:rgba(255,176,60,0.24);--green:#0B6E36;--green-bg:rgba(40,180,90,0.16);--coral:#B3261E;--check-bg:#0B3B40;--check-ink:#FFFFFF;--sheet:#F4FAFB;--white-pill:#0B1D26;--white-pill-ink:#FFFFFF}
+.relay-dark .scene{background:radial-gradient(760px 560px at 78% 12%, rgba(60,207,190,0.62), transparent 62%), radial-gradient(720px 520px at 8% 96%, rgba(46,98,220,0.62), transparent 62%), linear-gradient(140deg, #05283A 0%, #0A4A5C 48%, #0C2C62 100%)}.relay-light .scene{background:radial-gradient(760px 560px at 78% 10%, rgba(60,207,190,0.45), transparent 62%), radial-gradient(720px 520px at 6% 96%, rgba(120,160,255,0.40), transparent 62%), linear-gradient(140deg, #E6FBF7 0%, #C4EEE8 48%, #CBDDF8 100%)}
+a{color:inherit}
+</style>
+</helmet>
+<div class="{{themeClass}}" style="width: 1120px; height: 720px; box-sizing: border-box; position: relative; overflow: hidden; color: var(--t1); border-radius: 16px; font-size: 13px;">
+<div class="scene" aria-hidden="true" style="position: absolute; inset: 0;"></div>
+<div style="position: absolute; left: 20px; top: 20px;"><div aria-hidden="true" style="display: flex; gap: 8px;"><span style="display: block; width: 12px; height: 12px; border-radius: 6px; background: #FF5F57;"></span><span style="display: block; width: 12px; height: 12px; border-radius: 6px; background: #FEBC2E;"></span><span style="display: block; width: 12px; height: 12px; border-radius: 6px; background: #28C840;"></span></div></div>
+<nav aria-label="Sections" style="position: absolute; left: 0; top: 52px; bottom: 0; width: 260px; box-sizing: border-box; padding: 40px 18px 22px; border-right: 1px solid var(--sep); display: flex; flex-direction: column;">
+  <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px;"><li><a href="#" aria-current="page" style="height: 50px; box-sizing: border-box; padding: 0 16px; border-radius: 13px; display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--t1); font-size: 14.5px; font-weight: 500; background: linear-gradient(135deg, var(--panel-hi), var(--panel-lo)); border: 1px solid var(--panel-border); box-shadow: var(--panel-shadow); backdrop-filter: blur(30px) saturate(1.4); -webkit-backdrop-filter: blur(30px) saturate(1.4);"><span style="display: flex;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.6"></rect><path d="M12 3v18" stroke-dasharray="1.6 2.2"></path></svg></span>Phone</a></li><li><a href="#" aria-current="false" style="height: 50px; box-sizing: border-box; padding: 0 16px; border-radius: 13px; display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--t1); font-size: 14.5px; font-weight: 500; border: 1px solid transparent;"><span style="display: flex;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="M7.5 10.5L12 15l4.5-4.5"></path><path d="M5 19h14"></path></svg></span>Copies</a></li><li><a href="#" aria-current="false" style="height: 50px; box-sizing: border-box; padding: 0 16px; border-radius: 13px; display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--t1); font-size: 14.5px; font-weight: 500; border: 1px solid transparent;"><span style="display: flex;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span>History</a></li></ul>
+  <a href="#" style="margin-top: auto; height: 50px; padding: 0 16px; display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--t1); font-size: 14.5px; font-weight: 500;"><span style="display: flex;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg></span>Settings</a>
+</nav>
+<main style="position: absolute; left: 260px; right: 0; top: 52px; bottom: 0;"><div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding-top: 34px; text-align: center;">
+  <svg width="250" height="266" viewBox="0 0 320 340" aria-hidden="true" style="overflow: visible; display: block;">
+<defs>
+<linearGradient id="p5b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A6FFF3"></stop><stop offset="0.45" stop-color="#34C9B8"></stop><stop offset="1" stop-color="#0A6F6C"></stop></linearGradient>
+<linearGradient id="p5k" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34C9B8"></stop><stop offset="1" stop-color="#062B33"></stop></linearGradient>
+<linearGradient id="p5s" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#16384A"></stop><stop offset="1" stop-color="#0A1824"></stop></linearGradient>
+<linearGradient id="p5g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.6"></stop><stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0"></stop></linearGradient>
+<linearGradient id="p5c" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9F1F3"></stop><stop offset="1" stop-color="#B8C6CC"></stop></linearGradient>
+<linearGradient id="p5m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F8FA"></stop><stop offset="1" stop-color="#9FB0B8"></stop></linearGradient>
+<filter id="p5blur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="30"></feGaussianBlur></filter>
+<filter id="p5sh" x="-40%" y="-200%" width="180%" height="500%"><feGaussianBlur stdDeviation="7"></feGaussianBlur></filter>
+<clipPath id="p5clip"><rect x="92" y="52" width="124" height="240" rx="28"></rect></clipPath>
+</defs>
+<ellipse cx="160" cy="170" rx="118" ry="138" fill="#34C9B8" opacity="0.55" filter="url(#p5blur)"></ellipse>
+<ellipse cx="164" cy="316" rx="92" ry="10" fill="#000000" opacity="0.35" filter="url(#p5sh)"></ellipse>
+<rect x="132" y="38" width="120" height="236" rx="28" fill="url(#p5k)" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="1.5"></rect>
+<rect x="92" y="52" width="124" height="240" rx="28" fill="url(#p5b)" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="1.5"></rect>
+<rect x="101" y="62" width="106" height="220" rx="20" fill="url(#p5s)"></rect>
+<rect x="107" y="96" width="26" height="26" rx="6" fill="#7FE3D6" opacity="0.92"></rect><rect x="139" y="96" width="26" height="26" rx="6" fill="#9BE38F" opacity="0.92"></rect><rect x="171" y="96" width="26" height="26" rx="6" fill="#FF8FB1" opacity="0.92"></rect><rect x="107" y="128" width="26" height="26" rx="6" fill="#6BB8FF" opacity="0.92"></rect><rect x="139" y="128" width="26" height="26" rx="6" fill="#A58BFF" opacity="0.92"></rect><rect x="171" y="128" width="26" height="26" rx="6" fill="#FFB86B" opacity="0.92"></rect><rect x="107" y="160" width="26" height="26" rx="6" fill="#7FE3D6" opacity="0.92"></rect><rect x="139" y="160" width="26" height="26" rx="6" fill="#9BE38F" opacity="0.92"></rect><rect x="171" y="160" width="26" height="26" rx="6" fill="#FF8FB1" opacity="0.92"></rect><rect x="107" y="192" width="26" height="26" rx="6" fill="#6BB8FF" opacity="0.92"></rect><rect x="139" y="192" width="26" height="26" rx="6" fill="#A58BFF" opacity="0.92"></rect><rect x="171" y="192" width="26" height="26" rx="6" fill="#FFB86B" opacity="0.92"></rect><rect x="107" y="224" width="26" height="26" rx="6" fill="#7FE3D6" opacity="0.92"></rect><rect x="139" y="224" width="26" height="26" rx="6" fill="#9BE38F" opacity="0.92"></rect><rect x="171" y="224" width="26" height="26" rx="6" fill="#FF8FB1" opacity="0.92"></rect><rect x="112" y="76" width="40" height="6" rx="3" fill="#FFFFFF" opacity="0.7"></rect>
+<g clip-path="url(#p5clip)"><polygon points="92,52 182,52 92,196" fill="url(#p5g)" opacity="0.55"></polygon></g>
+<circle cx="154" cy="70" r="3.4" fill="#000000" opacity="0.55"></circle>
+<path d="M152 292 C152 318 196 324 256 318" fill="none" stroke="url(#p5c)" stroke-width="9" stroke-linecap="round"></path><rect x="140" y="284" width="24" height="12" rx="4" fill="url(#p5m)"></rect><rect x="250" y="308" width="44" height="20" rx="7" fill="url(#p5m)"></rect><rect x="292" y="313" width="10" height="10" rx="2" fill="#8FA0A7"></rect>
+</svg>
+  <div style="margin-top: 26px; display: flex; flex-direction: column; gap: 10px; align-items: center;">
+    <h2 style="margin: 0; font-size: 40px; font-weight: 400; letter-spacing: -0.015em; line-height: 1.15;">Welcome to Pulli</h2>
+    <p style="margin: 0; max-width: 470px; font-size: 15.5px; line-height: 1.5; color: var(--t2);">Plug in your Android phone with a data cable and unlock it. Pulli finds it by itself.</p>
+  </div>
+</div>
+<div role="status" style="position: absolute; left: 50%; bottom: 52px; transform: translateX(-50%); height: 44px; padding: 0 20px; border-radius: 22px; display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; white-space: nowrap; background: linear-gradient(135deg, var(--panel-hi), var(--panel-lo)); border: 1px solid var(--panel-border); box-shadow: var(--panel-shadow); backdrop-filter: blur(30px) saturate(1.4); -webkit-backdrop-filter: blur(30px) saturate(1.4);">
+  <span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 5px; background: {{accent}}; box-shadow: 0 0 0 5px rgba(60,207,190,0.25), 0 0 14px {{accent}};"></span>Waiting for a phone…</div>
+<a href="#" style="position: absolute; right: 24px; bottom: 22px; font-size: 12.5px; font-weight: 600; color: var(--t2);">Phone not showing up?</a></main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme": {"editor": "enum", "options": ["dark", "light"], "default": "dark"}, "accent": {"editor": "color", "default": "#3CCFBE", "options": ["#3CCFBE", "#0A84FF", "#F2B24C", "#BF5AF2"]}, "$preview": {"width": 1120, "height": 720}}'>
+class Component extends DCLogic {
+
+  renderVals() {
+    return {
+      accent: this.props.accent ?? '#3CCFBE',
+      themeClass: (this.props.theme ?? 'dark') === 'light' ? 'relay-light' : 'relay-dark',
+    };
+  }
+}
+</script>
+</body>
+</html>

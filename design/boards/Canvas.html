@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Canvas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --bg: #f0f0f0; --ink: #1d1d1f; --sec: #6e6e73; --line: rgba(0,0,0,.1); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg);
+    font: 13px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif; color: var(--ink); }
+  #bar { position: fixed; z-index: 10; top: 0; left: 0; right: 0; height: 44px; display: flex; align-items: center;
+    gap: 6px; padding: 0 12px; background: rgba(255,255,255,.92); border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(12px); }
+  #bar .title { font-weight: 600; margin-right: 10px; white-space: nowrap; }
+  #bar button { font: inherit; border: 0; background: transparent; padding: 5px 10px; border-radius: 6px; cursor: pointer; color: var(--ink); }
+  #bar button:hover { background: rgba(0,0,0,.06); }
+  #bar button.on { background: rgba(0,0,0,.09); font-weight: 600; }
+  #bar .spacer { flex: 1; }
+  #bar .zoom { min-width: 52px; text-align: right; color: var(--sec); font-variant-numeric: tabular-nums; }
+  #view { position: fixed; top: 44px; left: 0; right: 0; bottom: 0; overflow: hidden; cursor: grab; touch-action: none; }
+  #view.drag { cursor: grabbing; }
+  #stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  .board { position: absolute; }
+  .board .label { position: absolute; left: 0; bottom: 100%; padding-bottom: 6px; white-space: nowrap; overflow: hidden;
+    text-overflow: ellipsis; color: var(--sec); font-size: 12px; transform-origin: 0 100%; cursor: pointer; }
+  .board .label:hover { color: var(--ink); text-decoration: underline; }
+  .board .frame { position: absolute; inset: 0; background: #fff; overflow: hidden;
+    box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 1px 3px rgba(0,0,0,.06); }
+  .board iframe { border: 0; display: block; pointer-events: none; }
+  #view.interact .board iframe { pointer-events: auto; }
+  .note.sticky { white-space: pre-wrap; font-weight: 500; line-height: 1.35; padding: 16px 18px;
+    border-radius: 10px; transform-origin: 0 0; color: #1d1d1f; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  .note { position: absolute; transform-origin: 0 100%; font-weight: 700; font-size: 44px; line-height: 1.15; color: var(--ink); white-space: nowrap; }
+  #hint { position: fixed; right: 12px; bottom: 10px; color: var(--sec); font-size: 11px; background: rgba(255,255,255,.85);
+    padding: 4px 8px; border-radius: 6px; }
+</style>
+</head>
+<body>
+<div id="bar">
+  <span class="title"></span>
+  <span id="tabs"></span>
+  <span class="spacer"></span>
+  <button id="interact" title="Let clicks reach the boards (toggles, hovers). Panning still works with the space bar held.">Interact</button>
+  <button id="fit" title="Fit the whole page (F)">Fit page</button>
+  <button id="fitw" title="Fit the page width (W)">Fit width</button>
+  <button id="out" title="Zoom out (-)">-</button>
+  <span class="zoom" id="zoom">100%</span>
+  <button id="in" title="Zoom in (+)">+</button>
+</div>
+<div id="view"><div id="stage"></div></div>
+<div id="hint">Drag or scroll to pan, pinch or Ctrl/Cmd + scroll to zoom. Click a board title to open it alone.</div>
+<script>
+(async function () {
+  const canvas = await (await fetch('canvas.json')).json();
+  const view = document.getElementById('view');
+  const stage = document.getElementById('stage');
+  const zoomLabel = document.getElementById('zoom');
+  const PAD = 400;
+  const FILLS = { yellow: '#fff3c4', purple: '#ece3ff', green: '#ddf4e4', blue: '#e0eeff',
+                  pink: '#ffe2ee', orange: '#ffe6cf', red: '#ffdede', gray: '#eeeeee', grey: '#eeeeee' };
+  // A canvas without pages (every board on one page) gets a single page holding everything.
+  if (!canvas.pages || !canvas.pages.length) canvas.pages = [{ id: 'all', name: 'All boards' }];
+  const firstPage = canvas.pages[0].id;
+  for (const b of Object.values(canvas.boards || {})) if (!b.page) b.page = firstPage;
+  for (const n of Object.values(canvas.notes || {})) if (!n.page) n.page = firstPage;
+  const name = typeof canvas.title === 'string' ? canvas.title : 'Design';
+  document.title = name + ' - canvas';
+  document.querySelector('#bar .title').textContent = name;
+  let page = (location.hash.slice(1)) || (canvas.launch && canvas.launch.page) || firstPage;
+  if (!canvas.pages.some(p => p.id === page)) page = firstPage;
+  let s = 1, tx = 0, ty = 0;
+  let items = [];
+
+  // Page tabs
+  const tabs = document.getElementById('tabs');
+  canvas.pages.forEach(p => {
+    const b = document.createElement('button');
+    b.textContent = p.name; b.dataset.id = p.id;
+    b.onclick = () => { page = p.id; location.hash = p.id; build(); };
+    tabs.appendChild(b);
+  });
+
+  function apply() {
+    stage.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + s + ')';
+    zoomLabel.textContent = Math.round(s * 100) + '%';
+    // keep board titles readable at any zoom
+    const inv = 1 / s;
+    const ns = Math.max(1, 0.26 / s);
+    for (const it of items) if (it.note) it.note.style.transform = 'scale(' + ns + ')';
+    for (const it of items) if (it.label) {
+      const show = it.w * s >= 60;
+      it.label.style.display = show ? '' : 'none';
+      if (show) { it.label.style.transform = 'scale(' + inv + ')'; it.label.style.maxWidth = (it.w * s) + 'px'; }
+    }
+    schedule();
+  }
+
+  function bounds() {
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const it of items) { x0 = Math.min(x0, it.x); y0 = Math.min(y0, it.y - 60); x1 = Math.max(x1, it.x + it.w); y1 = Math.max(y1, it.y + it.h); }
+    return { x0, y0, x1, y1 };
+  }
+
+  function fitWidth() {
+    const b = bounds(); const W = view.clientWidth;
+    s = Math.min((W - 80) / (b.x1 - b.x0), 1);
+    tx = (W - (b.x1 - b.x0) * s) / 2 - b.x0 * s;
+    ty = 40 - b.y0 * s;
+    apply();
+  }
+
+  function fit() {
+    const b = bounds(); const W = view.clientWidth, H = view.clientHeight;
+    s = Math.min((W - 80) / (b.x1 - b.x0), (H - 80) / (b.y1 - b.y0), 1);
+    tx = (W - (b.x1 - b.x0) * s) / 2 - b.x0 * s;
+    ty = (H - (b.y1 - b.y0) * s) / 2 - b.y0 * s;
+    apply();
+  }
+
+  function build() {
+    stage.innerHTML = ''; items = [];
+    [...tabs.children].forEach(b => b.classList.toggle('on', b.dataset.id === page));
+    for (const [id, n] of Object.entries(canvas.notes || {})) {
+      if (n.page !== page) continue;
+      const el = document.createElement('div');
+      el.className = 'note'; el.textContent = n.text;
+      el.style.left = n.x + 'px'; el.style.top = n.y + 'px';
+      stage.appendChild(el);
+      if (n.w) {
+        // A sticky note (a width, a size and a fill colour) keeps its size on the canvas.
+        el.classList.add('sticky');
+        el.style.width = n.w + 'px'; el.style.fontSize = (n.size || 20) + 'px';
+        el.style.background = FILLS[n.fill] || FILLS.yellow;
+        items.push({ x: n.x, y: n.y + 60, w: n.w, h: el.offsetHeight || 200 });
+      } else {
+        items.push({ x: n.x, y: n.y, w: n.maxW ? Math.min(n.maxW, 2000) : 1000, h: 60, note: el });
+      }
+    }
+    const order = canvas.order || Object.keys(canvas.boards);
+    for (const file of order) {
+      const b = canvas.boards[file];
+      if (!b || b.page !== page) continue;
+      const el = document.createElement('div');
+      el.className = 'board';
+      el.style.cssText = 'left:' + b.x + 'px;top:' + b.y + 'px;width:' + b.w + 'px;height:' + b.h + 'px';
+      const label = document.createElement('div');
+      label.className = 'label'; label.textContent = b.title || file;
+      label.title = file + ' (open alone)';
+      label.onclick = (e) => { e.stopPropagation(); window.open(file, '_blank'); };
+      const frame = document.createElement('div'); frame.className = 'frame';
+      el.appendChild(label); el.appendChild(frame); stage.appendChild(el);
+      items.push({ file, x: b.x, y: b.y, w: b.w, h: b.h, el, frame, label, loaded: false });
+    }
+    fitWidth();
+  }
+
+  // Load boards that are on screen (and keep them once loaded)
+  let pending = false, loading = 0;
+  const MAX_PARALLEL = 4;
+  function schedule() { if (!pending) { pending = true; requestAnimationFrame(loadVisible); } }
+  function loadVisible() {
+    pending = false;
+    const W = view.clientWidth, H = view.clientHeight;
+    const vx0 = (-tx) / s - PAD, vy0 = (-ty) / s - PAD, vx1 = (W - tx) / s + PAD, vy1 = (H - ty) / s + PAD;
+    const cx = (vx0 + vx1) / 2, cy = (vy0 + vy1) / 2;
+    const todo = items.filter(it => it.file && !it.loaded && it.x < vx1 && it.x + it.w > vx0 && it.y < vy1 && it.y + it.h > vy0)
+      .sort((a, b) => Math.hypot(a.x + a.w / 2 - cx, a.y + a.h / 2 - cy) - Math.hypot(b.x + b.w / 2 - cx, b.y + b.h / 2 - cy));
+    for (const it of todo) {
+      if (loading >= MAX_PARALLEL) break;
+      it.loaded = true; loading++;
+      const f = document.createElement('iframe');
+      f.width = it.w; f.height = it.h; f.loading = 'eager';
+      f.title = it.file;
+      f.onload = () => { loading--; schedule(); };
+      f.src = it.file;
+      it.frame.appendChild(f);
+    }
+  }
+
+  // Pan and zoom
+  function zoomAt(f, px, py) {
+    const ns = Math.max(0.02, Math.min(4, s * f));
+    tx = px - (px - tx) * (ns / s); ty = py - (py - ty) * (ns / s); s = ns; apply();
+  }
+  view.addEventListener('wheel', e => {
+    e.preventDefault();
+    const r = view.getBoundingClientRect();
+    if (e.ctrlKey || e.metaKey) zoomAt(Math.exp(-e.deltaY * 0.01), e.clientX - r.left, e.clientY - r.top);
+    else { tx -= e.deltaX; ty -= e.deltaY; apply(); }
+  }, { passive: false });
+  let drag = null, space = false;
+  view.addEventListener('pointerdown', e => {
+    if (view.classList.contains('interact') && !space) return;
+    drag = { x: e.clientX, y: e.clientY, tx, ty }; view.classList.add('drag'); view.setPointerCapture(e.pointerId);
+  });
+  view.addEventListener('pointermove', e => { if (!drag) return; tx = drag.tx + e.clientX - drag.x; ty = drag.ty + e.clientY - drag.y; apply(); });
+  view.addEventListener('pointerup', () => { drag = null; view.classList.remove('drag'); });
+  const centre = () => [view.clientWidth / 2, view.clientHeight / 2];
+  document.getElementById('in').onclick = () => zoomAt(1.25, ...centre());
+  document.getElementById('out').onclick = () => zoomAt(0.8, ...centre());
+  document.getElementById('fit').onclick = fit;
+  document.getElementById('fitw').onclick = fitWidth;
+  const interact = document.getElementById('interact');
+  interact.onclick = () => { view.classList.toggle('interact'); interact.classList.toggle('on'); };
+  addEventListener('keydown', e => {
+    if (e.key === ' ') { space = true; view.classList.remove('interact'); }
+    if (e.key === '+' || e.key === '=') zoomAt(1.25, ...centre());
+    if (e.key === '-') zoomAt(0.8, ...centre());
+    if (e.key === 'f' || e.key === 'F') fit();
+    if (e.key === 'w' || e.key === 'W') fitWidth();
+  });
+  addEventListener('keyup', e => { if (e.key === ' ') { space = false; if (interact.classList.contains('on')) view.classList.add('interact'); } });
+  addEventListener('resize', schedule);
+  addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h && h !== page && canvas.pages.some(p => p.id === h)) { page = h; build(); } });
+
+  build();
+})();
+</script>
+</body>
+</html>

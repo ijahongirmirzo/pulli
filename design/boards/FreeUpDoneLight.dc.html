@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Free up space: done (light)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:transparent;font-family:"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font-family:inherit}
+.relay-dark{--t1:#FFFFFF;--t2:rgba(255,255,255,0.78);--t3:rgba(255,255,255,0.62);--panel-hi:rgba(255,255,255,0.17);--panel-lo:rgba(255,255,255,0.05);--panel-border:rgba(255,255,255,0.18);--panel-shadow:0 1px 0 rgba(255,255,255,0.20) inset, 0 24px 60px rgba(0,0,0,0.28);--pill:rgba(255,255,255,0.16);--pill-border:rgba(255,255,255,0.24);--sel:rgba(255,255,255,0.16);--track:rgba(255,255,255,0.18);--sep:rgba(255,255,255,0.12);--row:rgba(255,255,255,0.045);--amber:#FFC873;--amber-bg:rgba(255,176,60,0.20);--green:#8CF5AE;--green-bg:rgba(80,220,120,0.18);--coral:#FF9C8C;--check-bg:rgba(255,255,255,0.92);--check-ink:#0B3B40;--sheet:#18323F;--white-pill:#FFFFFF;--white-pill-ink:#0B1D26}.relay-light{--t1:#0B1D26;--t2:rgba(11,29,38,0.76);--t3:rgba(11,29,38,0.64);--panel-hi:rgba(255,255,255,0.78);--panel-lo:rgba(255,255,255,0.40);--panel-border:rgba(255,255,255,0.90);--panel-shadow:0 1px 0 rgba(255,255,255,0.95) inset, 0 24px 60px rgba(20,50,70,0.14);--pill:rgba(255,255,255,0.72);--pill-border:rgba(11,29,38,0.10);--sel:rgba(255,255,255,0.70);--track:rgba(11,29,38,0.12);--sep:rgba(11,29,38,0.10);--row:rgba(255,255,255,0.35);--amber:#8A4F00;--amber-bg:rgba(255,176,60,0.24);--green:#0B6E36;--green-bg:rgba(40,180,90,0.16);--coral:#B3261E;--check-bg:#0B3B40;--check-ink:#FFFFFF;--sheet:#F4FAFB;--white-pill:#0B1D26;--white-pill-ink:#FFFFFF}
+.relay-dark .scene{background:radial-gradient(760px 560px at 75% 10%, rgba(160,110,255,0.55), transparent 62%), radial-gradient(720px 520px at 8% 96%, rgba(60,100,230,0.50), transparent 62%), linear-gradient(140deg, #130A38 0%, #2A1674 50%, #18164E 100%)}.relay-light .scene{background:radial-gradient(760px 560px at 75% 10%, rgba(160,110,255,0.36), transparent 62%), radial-gradient(720px 520px at 8% 96%, rgba(100,140,255,0.30), transparent 62%), linear-gradient(140deg, #F0EBFF 0%, #DAD0FF 50%, #D9E2FB 100%)}
+a{color:inherit}
+</style>
+</helmet>
+<div class="{{themeClass}}" style="width: 1120px; height: 720px; box-sizing: border-box; position: relative; overflow: hidden; color: var(--t1); border-radius: 16px; font-size: 13px;">
+<div class="scene" aria-hidden="true" style="position: absolute; inset: 0;"></div>
+<div style="position: absolute; left: 20px; top: 20px;"><div aria-hidden="true" style="display: flex; gap: 8px;"><span style="display: block; width: 12px; height: 12px; border-radius: 6px; background: #FF5F57;"></span><span style="display: block; width: 12px; height: 12px; border-radius: 6px; background: #FEBC2E;"></span><span style="display: block; width: 12px; height: 12px; border-radius: 6px; background: #28C840;"></span></div></div><h1 style="position: absolute; left: 0; right: 0; top: 17px; margin: 0; text-align: center; font-size: 13px; font-weight: 600; color: var(--t2); pointer-events: none;">Free Up Space</h1>
+<nav aria-label="Sections" style="position: absolute; left: 0; top: 52px; bottom: 0; width: 88px; border-right: 1px solid var(--sep); display: flex; flex-direction: column; align-items: center;">
+  <ul style="list-style: none; margin: 40px 0 0; padding: 0; display: flex; flex-direction: column; gap: 14px;"><li><a href="#" aria-label="myGalaxy" aria-current="false" style="position: relative; width: 54px; height: 54px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: var(--t1); opacity: 0.85; "><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.6"></rect><path d="M12 3v18" stroke-dasharray="1.6 2.2"></path></svg></a></li><li><a href="#" aria-label="Copies" aria-current="page" style="position: relative; width: 54px; height: 54px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: var(--t1); opacity: 1; background: linear-gradient(135deg, var(--panel-hi), var(--panel-lo)); border: 1px solid var(--panel-border); box-shadow: var(--panel-shadow); backdrop-filter: blur(30px) saturate(1.4); -webkit-backdrop-filter: blur(30px) saturate(1.4); border-radius: 15px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="M7.5 10.5L12 15l4.5-4.5"></path><path d="M5 19h14"></path></svg></a></li><li><a href="#" aria-label="History" aria-current="false" style="position: relative; width: 54px; height: 54px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: var(--t1); opacity: 0.85; "><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></a></li></ul>
+  <a href="#" aria-label="Settings" style="margin-top: auto; margin-bottom: 22px; width: 54px; height: 54px; display: flex; align-items: center; justify-content: center; color: var(--t1); opacity: 0.85;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg></a>
+</nav>
+<main style="position: absolute; left: 88px; right: 0; top: 52px; bottom: 0;"><section style="position: absolute; left: 40px; right: 40px; top: 24px; bottom: 40px; border-radius: 26px; background: linear-gradient(135deg, var(--panel-hi), var(--panel-lo)); border: 1px solid var(--panel-border); box-shadow: var(--panel-shadow); backdrop-filter: blur(30px) saturate(1.4); -webkit-backdrop-filter: blur(30px) saturate(1.4);"><div style="position: absolute; left: -34px; top: 76px;"><svg width="330" height="330" viewBox="0 0 200 200" aria-hidden="true" style="overflow: visible; display: block;">
+<defs>
+<linearGradient id="g76b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9C8FF"></stop><stop offset="0.5" stop-color="#8B63F2"></stop><stop offset="1" stop-color="#4424A8"></stop></linearGradient>
+<radialGradient id="g76h" cx="0.3" cy="0.22" r="0.75"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.75"></stop><stop offset="0.4" stop-color="#FFFFFF" stop-opacity="0.14"></stop><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop></radialGradient>
+<radialGradient id="g76f" cx="0.38" cy="0.3" r="0.85"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="1" stop-color="#E4EEF0"></stop></radialGradient>
+<filter id="g76s" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"></feGaussianBlur></filter>
+</defs>
+<g transform="rotate(0 100 100)">
+<g transform="translate(0 14)" opacity="0.45" filter="url(#g76s)"><circle cx="100" cy="100" r="80" fill="#000000" ></circle></g>
+<circle cx="100" cy="100" r="80" fill="url(#g76b)" ></circle>
+<circle cx="100" cy="100" r="80" fill="url(#g76h)" ></circle>
+<circle cx="100" cy="100" r="80" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.6"></circle>
+<circle cx="100" cy="106" r="48" fill="#000000" opacity="0.18" filter="url(#g76s)"></circle><circle cx="100" cy="100" r="48" fill="url(#g76f)"></circle><g transform="translate(70 70) scale(2.5)" fill="none" stroke="#4424A8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity="1"><path d="M5 12.5l4.5 4.5L19 7.5"></path></g>
+</g></svg></div><div style="position: absolute; left: 380px; right: 40px; top: 96px; display: flex; flex-direction: column; gap: 22px;"><h2 style="margin: 0; font-size: 34px; font-weight: 500; letter-spacing: -0.015em; line-height: 1.15;">1.79 GB freed on myGalaxy</h2><ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px;"><li style="display: flex; align-items: center; gap: 14px;"><span style="flex-shrink: 0;"><svg width="46" height="46" viewBox="0 0 200 200" aria-hidden="true" style="overflow: visible; display: block;">
+<defs>
+<linearGradient id="g77b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9C8FF"></stop><stop offset="0.5" stop-color="#8B63F2"></stop><stop offset="1" stop-color="#4424A8"></stop></linearGradient>
+<radialGradient id="g77h" cx="0.3" cy="0.22" r="0.75"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.75"></stop><stop offset="0.4" stop-color="#FFFFFF" stop-opacity="0.14"></stop><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop></radialGradient>
+<radialGradient id="g77f" cx="0.38" cy="0.3" r="0.85"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="1" stop-color="#E4EEF0"></stop></radialGradient>
+<filter id="g77s" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"></feGaussianBlur></filter>
+</defs>
+<g transform="rotate(0 100 100)">
+<g transform="translate(0 14)" opacity="0.45" filter="url(#g77s)"><circle cx="100" cy="100" r="80" fill="#000000" ></circle></g>
+<circle cx="100" cy="100" r="80" fill="url(#g77b)" ></circle>
+<circle cx="100" cy="100" r="80" fill="url(#g77h)" ></circle>
+<circle cx="100" cy="100" r="80" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.6"></circle>
+<g transform="translate(64 67) scale(3)" fill="none" stroke="#000000" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.18"><path d="M4 7h16"></path><path d="M9.5 7V4.5h5V7"></path><path d="M6.5 7l1 13h9l1-13"></path><path d="M10 11v5.5M14 11v5.5"></path></g><g transform="translate(64 64) scale(3)" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity="1"><path d="M4 7h16"></path><path d="M9.5 7V4.5h5V7"></path><path d="M6.5 7l1 13h9l1-13"></path><path d="M10 11v5.5M14 11v5.5"></path></g>
+</g></svg></span><span style="display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums;">72 originals deleted</span><span style="font-size: 13.5px; color: var(--t2);">each one checked against its copy on your Mac first</span></span></li><li style="display: flex; align-items: center; gap: 14px;"><span style="flex-shrink: 0;"><svg width="46" height="46" viewBox="0 0 200 200" aria-hidden="true" style="overflow: visible; display: block;">
+<defs>
+<linearGradient id="g78b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9FFB8"></stop><stop offset="0.5" stop-color="#46C96A"></stop><stop offset="1" stop-color="#0D6B2E"></stop></linearGradient>
+<radialGradient id="g78h" cx="0.3" cy="0.22" r="0.75"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.75"></stop><stop offset="0.4" stop-color="#FFFFFF" stop-opacity="0.14"></stop><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop></radialGradient>
+<radialGradient id="g78f" cx="0.38" cy="0.3" r="0.85"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="1" stop-color="#E4EEF0"></stop></radialGradient>
+<filter id="g78s" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"></feGaussianBlur></filter>
+</defs>
+<g transform="rotate(0 100 100)">
+<g transform="translate(0 14)" opacity="0.45" filter="url(#g78s)"><circle cx="100" cy="100" r="80" fill="#000000" ></circle></g>
+<circle cx="100" cy="100" r="80" fill="url(#g78b)" ></circle>
+<circle cx="100" cy="100" r="80" fill="url(#g78h)" ></circle>
+<circle cx="100" cy="100" r="80" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.6"></circle>
+<g transform="translate(64 67) scale(3)" fill="none" stroke="#000000" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.18"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2.2h7.5A2.5 2.5 0 0 1 21 9.7v7.8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"></path></g><g transform="translate(64 64) scale(3)" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity="1"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2.2h7.5A2.5 2.5 0 0 1 21 9.7v7.8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"></path></g>
+</g></svg></span><span style="display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums;">Your copies are safe</span><span style="font-size: 13.5px; color: var(--t2);">in Pictures › From myGalaxy · <a href="#" style="font-weight: 600;">Show in Finder</a></span></span></li><li style="display: flex; align-items: center; gap: 14px;"><span style="flex-shrink: 0;"><svg width="46" height="46" viewBox="0 0 200 200" aria-hidden="true" style="overflow: visible; display: block;">
+<defs>
+<linearGradient id="g79b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE2A6"></stop><stop offset="0.5" stop-color="#F5A93A"></stop><stop offset="1" stop-color="#A8540C"></stop></linearGradient>
+<radialGradient id="g79h" cx="0.3" cy="0.22" r="0.75"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.75"></stop><stop offset="0.4" stop-color="#FFFFFF" stop-opacity="0.14"></stop><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop></radialGradient>
+<radialGradient id="g79f" cx="0.38" cy="0.3" r="0.85"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="1" stop-color="#E4EEF0"></stop></radialGradient>
+<filter id="g79s" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"></feGaussianBlur></filter>
+</defs>
+<g transform="rotate(0 100 100)">
+<g transform="translate(0 14)" opacity="0.45" filter="url(#g79s)"><circle cx="100" cy="100" r="80" fill="#000000" ></circle></g>
+<circle cx="100" cy="100" r="80" fill="url(#g79b)" ></circle>
+<circle cx="100" cy="100" r="80" fill="url(#g79h)" ></circle>
+<circle cx="100" cy="100" r="80" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.6"></circle>
+<g transform="translate(64 67) scale(3)" fill="none" stroke="#000000" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.18"><path d="M12 3.5l9.5 16.5h-19z"></path><path d="M12 10v4.5"></path><path d="M12 17.3v.2"></path></g><g transform="translate(64 64) scale(3)" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity="1"><path d="M12 3.5l9.5 16.5h-19z"></path><path d="M12 10v4.5"></path><path d="M12 17.3v.2"></path></g>
+</g></svg></span><span style="display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums;">2 files kept on the phone</span><span style="font-size: 13.5px; color: var(--t2);">they were not copied, or did not match · <a href="#" style="font-weight: 600;">Review</a></span></span></li></ul><span style="font-size: 13px; color: var(--t3); font-variant-numeric: tabular-nums;">Phone storage: 150.9 GB used · 84.0 GB free</span></div><div style="position: absolute; right: 24px; bottom: 20px;"><button style="height: 32px;  padding: 0 12px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; background: var(--white-pill); border: 1px solid transparent; color: var(--white-pill-ink); box-shadow: 0 4px 14px rgba(0,0,0,0.18); "><span>Done</span></button></div></section></main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme": {"editor": "enum", "options": ["dark", "light"], "default": "light"}, "accent": {"editor": "color", "default": "#3CCFBE", "options": ["#3CCFBE", "#0A84FF", "#F2B24C", "#BF5AF2"]}, "$preview": {"width": 1120, "height": 720}}'>
+class Component extends DCLogic {
+
+  renderVals() {
+    return {
+      accent: this.props.accent ?? '#3CCFBE',
+      themeClass: (this.props.theme ?? 'light') === 'light' ? 'relay-light' : 'relay-dark',
+    };
+  }
+}
+</script>
+</body>
+</html>

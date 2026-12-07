@@ -1,0 +1,9 @@
+Pulli Design: the screens of Pulli, a macOS app that copies photos and files from an Android phone to a Mac over USB and always finishes a started copy.
+- Full rules: design-notes/PULLI-DESIGN-RULES.md. Read it before changing anything.
+- Boards live in Pulli-App-Design/ as Claude Design boards (<Name>.dc.html rendered by support.js in the same folder). Never edit support.js.
+- Canvas.html (Pulli-App-Design/Canvas.html) is pinned: the entry file and the overview of every board. Never rename, move or delete it, and check each change on it in dark and light.
+- Every screen has a dark board and a light twin (<Name>Light.dc.html). A new board needs an entry in canvas.json (boards: x, y, w, h, radius, title; and its file name in order) or it will not show on the canvas.
+- Look (the owner's deliberate choice, which overrides the global advice to use system colours and type here): pass 4, a full-window colour scene per section (teal home, blue copying, amber paused, green done, violet history), frosted panels, Pulli's own glossy SVG artwork, one round action button. Accent #3CCFBE. Typeface Plus Jakarta Sans only. Body text contrast at least 4.5:1.
+- Text: plain friendly sentences, British spelling, no long dashes (use a hyphen), no staccato fragments.
+- Design first, then UI: the owner approves a board before it is built in the app.
+- Backup: after every change here, the repo's design/boards/ must be refreshed with python3 scripts/backup-opendesign.py and committed (github.com/ijahongirmirzo/pulli).

@@ -1,0 +1,10 @@
+{
+  "id": "f82970a7-5ae5-4586-8206-4c120ca88703",
+  "name": "Pulli Design",
+  "metadata": {
+    "kind": "prototype",
+    "importedFrom": "claude-design",
+    "entryFile": "Pulli-App-Design/Canvas.html",
+    "sourceFileName": "pulli-app-design.zip"
+  }
+}

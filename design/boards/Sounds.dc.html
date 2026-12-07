@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sound design</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:transparent;font-family:"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font-family:inherit}
+.relay-dark{--t1:#FFFFFF;--t2:rgba(255,255,255,0.78);--t3:rgba(255,255,255,0.62);--panel-hi:rgba(255,255,255,0.17);--panel-lo:rgba(255,255,255,0.05);--panel-border:rgba(255,255,255,0.18);--panel-shadow:0 1px 0 rgba(255,255,255,0.20) inset, 0 24px 60px rgba(0,0,0,0.28);--pill:rgba(255,255,255,0.16);--pill-border:rgba(255,255,255,0.24);--sel:rgba(255,255,255,0.16);--track:rgba(255,255,255,0.18);--sep:rgba(255,255,255,0.12);--row:rgba(255,255,255,0.045);--amber:#FFC873;--amber-bg:rgba(255,176,60,0.20);--green:#8CF5AE;--green-bg:rgba(80,220,120,0.18);--coral:#FF9C8C;--check-bg:rgba(255,255,255,0.92);--check-ink:#0B3B40;--sheet:#18323F;--white-pill:#FFFFFF;--white-pill-ink:#0B1D26}.relay-light{--t1:#0B1D26;--t2:rgba(11,29,38,0.76);--t3:rgba(11,29,38,0.64);--panel-hi:rgba(255,255,255,0.78);--panel-lo:rgba(255,255,255,0.40);--panel-border:rgba(255,255,255,0.90);--panel-shadow:0 1px 0 rgba(255,255,255,0.95) inset, 0 24px 60px rgba(20,50,70,0.14);--pill:rgba(255,255,255,0.72);--pill-border:rgba(11,29,38,0.10);--sel:rgba(255,255,255,0.70);--track:rgba(11,29,38,0.12);--sep:rgba(11,29,38,0.10);--row:rgba(255,255,255,0.35);--amber:#8A4F00;--amber-bg:rgba(255,176,60,0.24);--green:#0B6E36;--green-bg:rgba(40,180,90,0.16);--coral:#B3261E;--check-bg:#0B3B40;--check-ink:#FFFFFF;--sheet:#F4FAFB;--white-pill:#0B1D26;--white-pill-ink:#FFFFFF}
+.relay-dark .scene{background:radial-gradient(760px 560px at 75% 10%, rgba(160,110,255,0.55), transparent 62%), radial-gradient(720px 520px at 8% 96%, rgba(60,100,230,0.50), transparent 62%), linear-gradient(140deg, #130A38 0%, #2A1674 50%, #18164E 100%)}.relay-light .scene{background:radial-gradient(760px 560px at 75% 10%, rgba(160,110,255,0.36), transparent 62%), radial-gradient(720px 520px at 8% 96%, rgba(100,140,255,0.30), transparent 62%), linear-gradient(140deg, #F0EBFF 0%, #DAD0FF 50%, #D9E2FB 100%)}
+a{color:inherit}
+</style>
+</helmet>
+<div class="{{themeClass}}" style="width: 900px; height: 520px; box-sizing: border-box; position: relative; overflow: hidden; color: var(--t1); border-radius: 14px; font-size: 13px;">
+<div class="scene" aria-hidden="true" style="position: absolute; inset: 0;"></div>
+<div style="position: absolute; left: 20px; top: 20px;"><div aria-hidden="true" style="display: flex; gap: 8px;"><span style="display: block; width: 12px; height: 12px; border-radius: 6px; background: #FF5F57;"></span><span style="display: block; width: 12px; height: 12px; border-radius: 6px; background: #FEBC2E;"></span><span style="display: block; width: 12px; height: 12px; border-radius: 6px; background: #28C840;"></span></div></div>
+<h1 style="margin: 0; position: absolute; left: 0; right: 0; top: 17px; text-align: center; font-size: 13px; font-weight: 600; color: var(--t2);">Sound design</h1>
+<div style="position: absolute; left: 28px; right: 28px; top: 54px; display: flex; align-items: flex-end; justify-content: space-between; gap: 20px;">
+  <p style="margin: 0; max-width: 520px; font-size: 14px; line-height: 1.5; color: var(--t2);">Short, soft cues that tell you what happened without looking. In Play mode, press Play to hear each one.</p>
+  <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--t2);">Volume<input type="range" min="0" max="100" value="{{volumePercent}}" onChange="{{setVolume}}" aria-label="Preview volume" style="width: 140px; accent-color: {{accent}};"></label></div>
+<div style="position: absolute; left: 28px; right: 28px; top: 108px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;"><div style="position: relative; overflow: hidden; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 8px; min-height: 160px; box-sizing: border-box; background: linear-gradient(135deg, var(--panel-hi), var(--panel-lo)); border: 1px solid var(--panel-border); box-shadow: var(--panel-shadow); backdrop-filter: blur(30px) saturate(1.4); -webkit-backdrop-filter: blur(30px) saturate(1.4);">
+    <div aria-hidden="true" style="position: absolute; right: -16px; top: -18px;"><svg width="96" height="96" viewBox="0 0 200 200" aria-hidden="true" style="overflow: visible; display: block;">
+<defs>
+<linearGradient id="g30b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A6FFF3"></stop><stop offset="0.5" stop-color="#34C9B8"></stop><stop offset="1" stop-color="#0A6F6C"></stop></linearGradient>
+<radialGradient id="g30h" cx="0.3" cy="0.22" r="0.75"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.75"></stop><stop offset="0.4" stop-color="#FFFFFF" stop-opacity="0.14"></stop><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop></radialGradient>
+<radialGradient id="g30f" cx="0.38" cy="0.3" r="0.85"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="1" stop-color="#E4EEF0"></stop></radialGradient>
+<filter id="g30s" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"></feGaussianBlur></filter>
+</defs>
+<g transform="rotate(0 100 100)">
+<g transform="translate(0 14)" opacity="0.45" filter="url(#g30s)"><circle cx="100" cy="100" r="80" fill="#000000" ></circle></g>
+<circle cx="100" cy="100" r="80" fill="url(#g30b)" ></circle>
+<circle cx="100" cy="100" r="80" fill="url(#g30h)" ></circle>
+<circle cx="100" cy="100" r="80" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.6"></circle>
+<g transform="translate(64 67) scale(3)" fill="none" stroke="#000000" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.18"><rect x="4" y="3" width="16" height="18" rx="2.6"></rect><path d="M12 3v18" stroke-dasharray="1.6 2.2"></path></g><g transform="translate(64 64) scale(3)" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity="1"><rect x="4" y="3" width="16" height="18" rx="2.6"></rect><path d="M12 3v18" stroke-dasharray="1.6 2.2"></path></g>
+</g></svg></div>
+    <span style="position: relative; font-size: 15px; font-weight: 600;">Phone connected</span>
+    <span style="position: relative; font-size: 12.5px; line-height: 1.45; color: var(--t2); max-width: 170px;">A phone appears and is ready.</span>
+    <span style="position: relative; font-size: 12.5px; line-height: 1.45; color: var(--t3); font-style: italic;">Two rising glass notes, bright and short.</span>
+    <button onClick="{{play_connect}}" aria-label="Play Phone connected" style="position: relative; margin-top: auto; align-self: flex-start; height: 30px; padding: 0 14px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.35); background: linear-gradient(180deg, {{accent}}, #0A6F66); color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 6px; cursor: pointer;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"></path></svg>Play</button>
+  </div><div style="position: relative; overflow: hidden; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 8px; min-height: 160px; box-sizing: border-box; background: linear-gradient(135deg, var(--panel-hi), var(--panel-lo)); border: 1px solid var(--panel-border); box-shadow: var(--panel-shadow); backdrop-filter: blur(30px) saturate(1.4); -webkit-backdrop-filter: blur(30px) saturate(1.4);">
+    <div aria-hidden="true" style="position: absolute; right: -16px; top: -18px;"><svg width="96" height="96" viewBox="0 0 200 200" aria-hidden="true" style="overflow: visible; display: block;">
+<defs>
+<linearGradient id="g31b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A9D4FF"></stop><stop offset="0.5" stop-color="#3F8CF0"></stop><stop offset="1" stop-color="#1B3FA8"></stop></linearGradient>
+<radialGradient id="g31h" cx="0.3" cy="0.22" r="0.75"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.75"></stop><stop offset="0.4" stop-color="#FFFFFF" stop-opacity="0.14"></stop><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop></radialGradient>
+<radialGradient id="g31f" cx="0.38" cy="0.3" r="0.85"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="1" stop-color="#E4EEF0"></stop></radialGradient>
+<filter id="g31s" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"></feGaussianBlur></filter>
+</defs>
+<g transform="rotate(0 100 100)">
+<g transform="translate(0 14)" opacity="0.45" filter="url(#g31s)"><circle cx="100" cy="100" r="80" fill="#000000" ></circle></g>
+<circle cx="100" cy="100" r="80" fill="url(#g31b)" ></circle>
+<circle cx="100" cy="100" r="80" fill="url(#g31h)" ></circle>
+<circle cx="100" cy="100" r="80" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.6"></circle>
+<g transform="translate(64 67) scale(3)" fill="none" stroke="#000000" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.18"><path d="M12 4v11"></path><path d="M7.5 10.5L12 15l4.5-4.5"></path><path d="M5 19h14"></path></g><g transform="translate(64 64) scale(3)" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity="1"><path d="M12 4v11"></path><path d="M7.5 10.5L12 15l4.5-4.5"></path><path d="M5 19h14"></path></g>
+</g></svg></div>
+    <span style="position: relative; font-size: 15px; font-weight: 600;">Copy started</span>
+    <span style="position: relative; font-size: 12.5px; line-height: 1.45; color: var(--t2); max-width: 170px;">The Copy button turns into the progress ring.</span>
+    <span style="position: relative; font-size: 12.5px; line-height: 1.45; color: var(--t3); font-style: italic;">A soft airy swell into a low tone.</span>
+    <button onClick="{{play_start}}" aria-label="Play Copy started" style="position: relative; margin-top: auto; align-self: flex-start; height: 30px; padding: 0 14px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.35); background: linear-gradient(180deg, {{accent}}, #0A6F66); color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 6px; cursor: pointer;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"></path></svg>Play</button>
+  </div><div style="position: relative; overflow: hidden; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 8px; min-height: 160px; box-sizing: border-box; background: linear-gradient(135deg, var(--panel-hi), var(--panel-lo)); border: 1px solid var(--panel-border); box-shadow: var(--panel-shadow); backdrop-filter: blur(30px) saturate(1.4); -webkit-backdrop-filter: blur(30px) saturate(1.4);">
+    <div aria-hidden="true" style="position: absolute; right: -16px; top: -18px;"><svg width="96" height="96" viewBox="0 0 200 200" aria-hidden="true" style="overflow: visible; display: block;">
+<defs>
+<linearGradient id="g32b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE2A6"></stop><stop offset="0.5" stop-color="#F5A93A"></stop><stop offset="1" stop-color="#A8540C"></stop></linearGradient>
+<radialGradient id="g32h" cx="0.3" cy="0.22" r="0.75"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.75"></stop><stop offset="0.4" stop-color="#FFFFFF" stop-opacity="0.14"></stop><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop></radialGradient>
+<radialGradient id="g32f" cx="0.38" cy="0.3" r="0.85"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="1" stop-color="#E4EEF0"></stop></radialGradient>
+<filter id="g32s" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"></feGaussianBlur></filter>
+</defs>
+<g transform="rotate(0 100 100)">
+<g transform="translate(0 14)" opacity="0.45" filter="url(#g32s)"><circle cx="100" cy="100" r="80" fill="#000000" ></circle></g>
+<circle cx="100" cy="100" r="80" fill="url(#g32b)" ></circle>
+<circle cx="100" cy="100" r="80" fill="url(#g32h)" ></circle>
+<circle cx="100" cy="100" r="80" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.6"></circle>
+<g transform="translate(64 67) scale(3)" fill="none" stroke="#000000" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.18"><path d="M9 6v12M15 6v12"></path></g><g transform="translate(64 64) scale(3)" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity="1"><path d="M9 6v12M15 6v12"></path></g>
+</g></svg></div>
+    <span style="position: relative; font-size: 15px; font-weight: 600;">Paused</span>
+    <span style="position: relative; font-size: 12.5px; line-height: 1.45; color: var(--t2); max-width: 170px;">The phone was unplugged or locked.</span>
+    <span style="position: relative; font-size: 12.5px; line-height: 1.45; color: var(--t3); font-style: italic;">Two gentle falling notes. Calm, never an alarm.</span>
+    <button onClick="{{play_pause}}" aria-label="Play Paused" style="position: relative; margin-top: auto; align-self: flex-start; height: 30px; padding: 0 14px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.35); background: linear-gradient(180deg, {{accent}}, #0A6F66); color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 6px; cursor: pointer;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"></path></svg>Play</button>
+  </div><div style="position: relative; overflow: hidden; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 8px; min-height: 160px; box-sizing: border-box; background: linear-gradient(135deg, var(--panel-hi), var(--panel-lo)); border: 1px solid var(--panel-border); box-shadow: var(--panel-shadow); backdrop-filter: blur(30px) saturate(1.4); -webkit-backdrop-filter: blur(30px) saturate(1.4);">
+    <div aria-hidden="true" style="position: absolute; right: -16px; top: -18px;"><svg width="96" height="96" viewBox="0 0 200 200" aria-hidden="true" style="overflow: visible; display: block;">
+<defs>
+<linearGradient id="g33b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C7F1FF"></stop><stop offset="0.5" stop-color="#46B6E6"></stop><stop offset="1" stop-color="#135D93"></stop></linearGradient>
+<radialGradient id="g33h" cx="0.3" cy="0.22" r="0.75"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.75"></stop><stop offset="0.4" stop-color="#FFFFFF" stop-opacity="0.14"></stop><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop></radialGradient>
+<radialGradient id="g33f" cx="0.38" cy="0.3" r="0.85"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="1" stop-color="#E4EEF0"></stop></radialGradient>
+<filter id="g33s" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"></feGaussianBlur></filter>
+</defs>
+<g transform="rotate(0 100 100)">
+<g transform="translate(0 14)" opacity="0.45" filter="url(#g33s)"><circle cx="100" cy="100" r="80" fill="#000000" ></circle></g>
+<circle cx="100" cy="100" r="80" fill="url(#g33b)" ></circle>
+<circle cx="100" cy="100" r="80" fill="url(#g33h)" ></circle>
+<circle cx="100" cy="100" r="80" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.6"></circle>
+<g transform="translate(64 67) scale(3)" fill="none" stroke="#000000" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.18"><path d="M8 5.5v13l10.5-6.5z"></path></g><g transform="translate(64 64) scale(3)" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity="1"><path d="M8 5.5v13l10.5-6.5z"></path></g>
+</g></svg></div>
+    <span style="position: relative; font-size: 15px; font-weight: 600;">Resumed</span>
+    <span style="position: relative; font-size: 12.5px; line-height: 1.45; color: var(--t2); max-width: 170px;">The phone is back and copying continues.</span>
+    <span style="position: relative; font-size: 12.5px; line-height: 1.45; color: var(--t3); font-style: italic;">A quick rising pair, lighter than Connected.</span>
+    <button onClick="{{play_resume}}" aria-label="Play Resumed" style="position: relative; margin-top: auto; align-self: flex-start; height: 30px; padding: 0 14px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.35); background: linear-gradient(180deg, {{accent}}, #0A6F66); color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 6px; cursor: pointer;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"></path></svg>Play</button>
+  </div><div style="position: relative; overflow: hidden; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 8px; min-height: 160px; box-sizing: border-box; background: linear-gradient(135deg, var(--panel-hi), var(--panel-lo)); border: 1px solid var(--panel-border); box-shadow: var(--panel-shadow); backdrop-filter: blur(30px) saturate(1.4); -webkit-backdrop-filter: blur(30px) saturate(1.4);">
+    <div aria-hidden="true" style="position: absolute; right: -16px; top: -18px;"><svg width="96" height="96" viewBox="0 0 200 200" aria-hidden="true" style="overflow: visible; display: block;">
+<defs>
+<linearGradient id="g34b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9FFB8"></stop><stop offset="0.5" stop-color="#46C96A"></stop><stop offset="1" stop-color="#0D6B2E"></stop></linearGradient>
+<radialGradient id="g34h" cx="0.3" cy="0.22" r="0.75"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.75"></stop><stop offset="0.4" stop-color="#FFFFFF" stop-opacity="0.14"></stop><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop></radialGradient>
+<radialGradient id="g34f" cx="0.38" cy="0.3" r="0.85"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="1" stop-color="#E4EEF0"></stop></radialGradient>
+<filter id="g34s" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"></feGaussianBlur></filter>
+</defs>
+<g transform="rotate(0 100 100)">
+<g transform="translate(0 14)" opacity="0.45" filter="url(#g34s)"><circle cx="100" cy="100" r="80" fill="#000000" ></circle></g>
+<circle cx="100" cy="100" r="80" fill="url(#g34b)" ></circle>
+<circle cx="100" cy="100" r="80" fill="url(#g34h)" ></circle>
+<circle cx="100" cy="100" r="80" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.6"></circle>
+<g transform="translate(64 67) scale(3)" fill="none" stroke="#000000" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.18"><path d="M5 12.5l4.5 4.5L19 7.5"></path></g><g transform="translate(64 64) scale(3)" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity="1"><path d="M5 12.5l4.5 4.5L19 7.5"></path></g>
+</g></svg></div>
+    <span style="position: relative; font-size: 15px; font-weight: 600;">Copy finished</span>
+    <span style="position: relative; font-size: 12.5px; line-height: 1.45; color: var(--t2); max-width: 170px;">Pulli's signature: every file is safe.</span>
+    <span style="position: relative; font-size: 12.5px; line-height: 1.45; color: var(--t3); font-style: italic;">A four-note arpeggio with a shimmering tail.</span>
+    <button onClick="{{play_done}}" aria-label="Play Copy finished" style="position: relative; margin-top: auto; align-self: flex-start; height: 30px; padding: 0 14px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.35); background: linear-gradient(180deg, {{accent}}, #0A6F66); color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 6px; cursor: pointer;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"></path></svg>Play</button>
+  </div><div style="position: relative; overflow: hidden; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 8px; min-height: 160px; box-sizing: border-box; background: linear-gradient(135deg, var(--panel-hi), var(--panel-lo)); border: 1px solid var(--panel-border); box-shadow: var(--panel-shadow); backdrop-filter: blur(30px) saturate(1.4); -webkit-backdrop-filter: blur(30px) saturate(1.4);">
+    <div aria-hidden="true" style="position: absolute; right: -16px; top: -18px;"><svg width="96" height="96" viewBox="0 0 200 200" aria-hidden="true" style="overflow: visible; display: block;">
+<defs>
+<linearGradient id="g35b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9C8FF"></stop><stop offset="0.5" stop-color="#8B63F2"></stop><stop offset="1" stop-color="#4424A8"></stop></linearGradient>
+<radialGradient id="g35h" cx="0.3" cy="0.22" r="0.75"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.75"></stop><stop offset="0.4" stop-color="#FFFFFF" stop-opacity="0.14"></stop><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop></radialGradient>
+<radialGradient id="g35f" cx="0.38" cy="0.3" r="0.85"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="1" stop-color="#E4EEF0"></stop></radialGradient>
+<filter id="g35s" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"></feGaussianBlur></filter>
+</defs>
+<g transform="rotate(0 100 100)">
+<g transform="translate(0 14)" opacity="0.45" filter="url(#g35s)"><circle cx="100" cy="100" r="80" fill="#000000" ></circle></g>
+<circle cx="100" cy="100" r="80" fill="url(#g35b)" ></circle>
+<circle cx="100" cy="100" r="80" fill="url(#g35h)" ></circle>
+<circle cx="100" cy="100" r="80" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.6"></circle>
+<g transform="translate(64 67) scale(3)" fill="none" stroke="#000000" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.18"><path d="M12 3.5l9.5 16.5h-19z"></path><path d="M12 10v4.5"></path><path d="M12 17.3v.2"></path></g><g transform="translate(64 64) scale(3)" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity="1"><path d="M12 3.5l9.5 16.5h-19z"></path><path d="M12 10v4.5"></path><path d="M12 17.3v.2"></path></g>
+</g></svg></div>
+    <span style="position: relative; font-size: 15px; font-weight: 600;">Needs attention</span>
+    <span style="position: relative; font-size: 12.5px; line-height: 1.45; color: var(--t2); max-width: 170px;">A copy finished with files to review.</span>
+    <span style="position: relative; font-size: 12.5px; line-height: 1.45; color: var(--t3); font-style: italic;">Two soft muted ticks, low and short.</span>
+    <button onClick="{{play_attention}}" aria-label="Play Needs attention" style="position: relative; margin-top: auto; align-self: flex-start; height: 30px; padding: 0 14px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.35); background: linear-gradient(180deg, {{accent}}, #0A6F66); color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 6px; cursor: pointer;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"></path></svg>Play</button>
+  </div></div>
+<p style="margin: 0; position: absolute; left: 28px; right: 28px; bottom: 20px; font-size: 12px; line-height: 1.5; color: var(--t2);">On by default, with switches in Settings › Sounds. Silent when the Mac's interface sounds are off, during Focus and over full-screen apps. At most one cue per second, never one per file.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme": {"editor": "enum", "options": ["dark", "light"], "default": "dark"}, "accent": {"editor": "color", "default": "#3CCFBE", "options": ["#3CCFBE", "#0A84FF", "#F2B24C", "#BF5AF2"]}, "$preview": {"width": 900, "height": 520}}'>
+class Component extends DCLogic {
+
+  ensureContext() {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return null;
+    if (!this.ctx) this.ctx = new Ctx();
+    if (this.ctx.state === 'suspended') this.ctx.resume();
+    return this.ctx;
+  }
+  play(kind) {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    const t0 = ctx.currentTime + 0.03;
+    const master = ctx.createGain();
+    master.gain.value = 0.22 * ((this.state && this.state.volume !== undefined) ? this.state.volume : 0.7);
+    master.connect(ctx.destination);
+    const tone = (freq, start, dur, level, type) => {
+      [[1, level], [2.005, level * 0.18], [3.01, level * 0.05]].forEach(([mult, gainLevel]) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type || 'sine';
+        osc.frequency.setValueAtTime(freq * mult, t0 + start);
+        gain.gain.setValueAtTime(0.0001, t0 + start);
+        gain.gain.exponentialRampToValueAtTime(gainLevel, t0 + start + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + start + dur);
+        osc.connect(gain);
+        gain.connect(master);
+        osc.start(t0 + start);
+        osc.stop(t0 + start + dur + 0.05);
+      });
+    };
+    const swell = (start, dur) => {
+      const length = Math.floor(ctx.sampleRate * dur);
+      const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < length; i++) data[i] = Math.random() * 2 - 1;
+      const noise = ctx.createBufferSource();
+      noise.buffer = buffer;
+      const band = ctx.createBiquadFilter();
+      band.type = 'bandpass';
+      band.Q.value = 1.2;
+      band.frequency.setValueAtTime(350, t0 + start);
+      band.frequency.exponentialRampToValueAtTime(2600, t0 + start + dur);
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.0001, t0 + start);
+      gain.gain.exponentialRampToValueAtTime(0.35, t0 + start + dur * 0.6);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + start + dur);
+      noise.connect(band);
+      band.connect(gain);
+      gain.connect(master);
+      noise.start(t0 + start);
+    };
+    if (kind === 'connect') { tone(784, 0, 0.45, 0.5); tone(1175, 0.09, 0.6, 0.45); }
+    if (kind === 'start') { swell(0, 0.42); tone(392, 0.28, 0.5, 0.3); }
+    if (kind === 'pause') { tone(659, 0, 0.5, 0.35); tone(494, 0.14, 0.7, 0.32); }
+    if (kind === 'resume') { tone(494, 0, 0.3, 0.3); tone(740, 0.08, 0.45, 0.34); }
+    if (kind === 'done') { tone(523, 0, 0.9, 0.36); tone(659, 0.08, 0.9, 0.34); tone(784, 0.16, 1.0, 0.34); tone(1047, 0.27, 1.5, 0.32); tone(2093, 0.42, 1.2, 0.05, 'triangle'); }
+    if (kind === 'attention') { tone(330, 0, 0.12, 0.45, 'triangle'); tone(330, 0.15, 0.12, 0.4, 'triangle'); }
+  }
+
+  renderVals() {
+    return {
+      accent: this.props.accent ?? '#3CCFBE',
+      themeClass: (this.props.theme ?? 'dark') === 'light' ? 'relay-light' : 'relay-dark',
+      volumePercent: Math.round(((this.state && this.state.volume !== undefined) ? this.state.volume : 0.7) * 100),
+      setVolume: (event) => this.setState({ volume: Number(event.target.value) / 100 }),
+      play_connect: () => this.play('connect'),
+      play_start: () => this.play('start'),
+      play_pause: () => this.play('pause'),
+      play_resume: () => this.play('resume'),
+      play_done: () => this.play('done'),
+      play_attention: () => this.play('attention'),
+    };
+  }
+}
+</script>
+</body>
+</html>
