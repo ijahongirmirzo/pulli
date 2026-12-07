@@ -1,12 +1,18 @@
 # Screen designs
 
-The design canvas lives in Claude Design: https://claude.ai/artifact/UmB43eUd97GB4pMNNtHrzX
-(private to the owner until shared).
+Since 2026-12-07 the design lives in the owner's self-hosted OpenDesign
+(`https://devbox.tail4bda7b.ts.net:7456`, Tailscale only), project **Pulli Design**, with the boards in
+`Pulli-App-Design/` and `Canvas.html` as the overview of every board. `design/boards/` is its backup
+(refresh it with `python3 scripts/backup-opendesign.py` after every change there), and
+[PULLI-DESIGN-RULES.md](PULLI-DESIGN-RULES.md) holds the rules for every design agent.
 
-`generate.py [existing canvas.json]` produces the canvas's artboards (`project/*.dc.html` and
-`project/canvas.json`, keeping the editor's keys from the existing index when given)
-so the whole set can be regenerated or restyled in one place. Output goes to `design/project/`
-(git-ignored); edits made directly on the canvas are the source of truth once the owner reviews.
+Before that it lived in Claude Design: https://claude.ai/artifact/UmB43eUd97GB4pMNNtHrzX (private to the
+owner), which is kept as the earlier source.
+
+`generate.py [existing canvas.json]` produced the first passes of artboards (`project/*.dc.html` and
+`project/canvas.json`, keeping the editor's keys from the existing index when given). Output goes to
+`design/project/` (git-ignored). The boards were edited by hand after pass 4, so the script is kept for
+reference only and must not overwrite them.
 
 Screens (first pass, 2026-09-27):
 
