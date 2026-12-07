@@ -20,3 +20,7 @@ build/
 
 # Netlify CLI link to the website project
 .netlify/
+
+# App Store provisioning profiles and App Review material: never in the public repo
+Config/AppStore/profiles/
+app-review/
