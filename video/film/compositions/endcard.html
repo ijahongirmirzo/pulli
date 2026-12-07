@@ -1,0 +1,33 @@
+<template>
+<style>
+#root { position: absolute; inset: 0; background: #000; overflow: hidden; }
+#ec-a { top: 372px; font-size: 104px; }
+#ec-b { top: 500px; font-size: 104px; }
+#ec-icon { position: absolute; left: 730px; top: 250px; width: 460px; height: 460px; }
+#ec-name { top: 706px; font-size: 96px; }
+#ec-free { top: 826px; font-size: 38px; font-weight: 500; letter-spacing: -0.015em; }
+#ec-url { top: 888px; font-size: 38px; font-weight: 600; letter-spacing: -0.015em; color: #8FA6FF; }
+#ec-legal { top: 1012px; font-size: 18px; font-weight: 500; letter-spacing: 0; color: rgba(255,255,255,.4); }
+</style>
+<div id="root" data-composition-id="endcard" data-width="1920" data-height="1080">
+  <p id="ec-a" class="type center">A copy that has started</p>
+  <p id="ec-b" class="type center">will finish.</p>
+  <img id="ec-icon" src="assets/art/pulli-icon.png" alt="Pulli icon">
+  <p id="ec-name" class="type center">Pulli</p>
+  <p id="ec-free" class="type center dim">Free and open source. For Mac.</p>
+  <p id="ec-url" class="type center">getpulli.com</p>
+  <p id="ec-legal" class="type center">Mac and macOS are trademarks of Apple Inc. Android is a trademark of Google LLC. Other names shown belong to their owners.</p>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+PulliUI.words(tl, "#ec-a", .02, .08);
+PulliUI.words(tl, "#ec-b", .8, .1);
+PulliUI.leave(tl, "#ec-a, #ec-b", 3.9);
+tl.fromTo("#ec-icon", { opacity: 0, scale: .86, filter: "blur(18px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: .8, ease: "expo.out" }, 4.45);
+PulliUI.words(tl, "#ec-name", 5.1);
+PulliUI.words(tl, "#ec-free", 5.75, .06);
+PulliUI.words(tl, "#ec-url", 6.35);
+tl.fromTo("#ec-legal", { opacity: 0 }, { opacity: 1, duration: .4 }, 6.8);
+window.__timelines["endcard"] = tl;
+</script>
+</template>

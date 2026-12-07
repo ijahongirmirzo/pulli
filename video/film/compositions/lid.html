@@ -1,0 +1,35 @@
+<template>
+<style>
+#root { position: absolute; inset: 0; background: #000; overflow: hidden; }
+.shot { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+#ld-say { top: 84px; font-size: 96px; }
+#ld-big { top: 84px; font-size: 96px; }
+#ld-wrap { position: absolute; inset: 0; opacity: 0; }
+</style>
+<div id="root" data-composition-id="lid" data-width="1920" data-height="1080">
+  <div id="ld-rig" class="fill">
+    <img id="ld-open" class="clip shot" src="assets/render/lid-first.jpg" data-start="0" data-duration="1.1" alt="">
+    <video id="ld-close" class="clip shot" src="assets/render/lid-close.mp4" muted playsinline data-start="1.1" data-duration="0.8"></video>
+    <img id="ld-shut" class="clip shot" src="assets/render/lid-last.jpg" data-start="1.9" data-duration="0.9" alt="">
+    <video id="ld-reopen" class="clip shot" src="assets/render/lid-open.mp4" muted playsinline data-start="2.8" data-duration="0.5"></video>
+    <img id="ld-again" class="clip shot" src="assets/render/lid-first.jpg" data-start="3.3" data-duration="0.65" alt="">
+  </div>
+  <p id="ld-say" class="type center">Close the lid.</p>
+  <p id="ld-big" class="type center">Continues when it wakes.</p>
+  <div id="ld-wrap"><div class="fill fade-all"><div id="ld-cam" class="cam"><video id="ld-v5" class="clip vid" src="assets/app/a5.mp4" muted playsinline data-start="3.84" data-duration="1.66"></video></div></div></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+gsap.set("#ld-cam", PulliUI.FIT);
+PulliUI.words(tl, "#ld-say", .1);
+PulliUI.leave(tl, "#ld-say", 1.0);
+PulliUI.words(tl, "#ld-big", 2.15, .08);
+PulliUI.leave(tl, "#ld-big", 3.3);
+tl.to("#ld-rig", { scale: 1.9, transformOrigin: "960px 620px", duration: .5, ease: "power2.in" }, 3.42);
+tl.to("#ld-rig", { opacity: 0, duration: .14, ease: "none" }, 3.74);
+tl.set("#ld-wrap", { opacity: 1 }, 3.84);
+tl.fromTo("#ld-v5", { opacity: 0 }, { opacity: 1, duration: .14, ease: "none" }, 3.84);
+tl.to("#ld-cam", { ...PulliUI.at(467, 580, 2.1, 960, 700), duration: 1.5, ease: "power2.inOut" }, 3.95);
+window.__timelines["lid"] = tl;
+</script>
+</template>

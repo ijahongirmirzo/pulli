@@ -1,0 +1,62 @@
+<template>
+<style>
+#root { position: absolute; inset: 0; background: #000; overflow: hidden; }
+#rv-line { position: absolute; left: 0; top: 0; }
+#rv-name { left: 960px; top: 320px; font-size: 220px; }
+#rv-a { left: 972px; top: 580px; font-size: 64px; font-weight: 600; }
+#rv-b { left: 972px; top: 660px; font-size: 64px; font-weight: 600; }
+#rv-iris { position: absolute; inset: 0; }
+#rv-rig { opacity: 1; }
+#rv-stop { left: 1090px; top: 400px; width: 760px; font-size: 104px; }
+#rv-pt { z-index: 3; }
+</style>
+<div id="root" data-composition-id="reveal" data-width="1920" data-height="1080">
+  <svg id="rv-line" width="1920" height="1080" viewBox="0 0 1920 1080"><path id="rv-path" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+  <p id="rv-name" class="type">Pulli</p>
+  <p id="rv-a" class="type dim">Android to Mac.</p>
+  <p id="rv-b" class="type">Never starts over.</p>
+  <div id="rv-iris"><div id="rv-fade" class="fill"><div id="rv-cam" class="cam">
+    <video id="rv-a1" class="clip vid" src="assets/app/a1.mp4" muted playsinline data-start="4.4" data-duration="2.2" data-media-start="2.2"></video>
+    <video id="rv-a2" class="clip vid" src="assets/app/a2.mp4" muted playsinline data-start="6.6" data-duration="2.9"></video>
+    <div id="rv-pt" class="pt"></div>
+  </div></div></div>
+  <p id="rv-stop" class="type">Let's try<br>to stop it.</p>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+document.querySelector("#rv-pt").innerHTML = PulliUI.cursor;
+const LEN = 1200, R0 = LEN / (Math.PI * 2), line = { theta: 0.001, x: 960, y: 536, o: 1 };
+const draw = () => {
+  const R = LEN / line.theta, half = line.theta / 2, steps = 72;
+  let d = "";
+  for (let i = 0; i <= steps; i++) {
+    const t = -half + line.theta * i / steps;
+    d += `${i ? "L" : "M"}${(line.x + R * Math.sin(t)).toFixed(1)} ${(line.y + R - R * Math.cos(t)).toFixed(1)} `;
+  }
+  document.querySelector("#rv-path").setAttribute("d", d);
+};
+draw();
+const ringX = 520, ringY = 540;
+gsap.set("#rv-iris", { clipPath: `circle(0px at ${ringX}px ${ringY}px)` });
+// The window is a little smaller in the first seconds of the recording.
+gsap.set("#rv-cam", PulliUI.at(550, 336, 1.52));
+gsap.set("#rv-pt", { x: 700, y: 520, transformOrigin: "20% 10%" });
+tl.to(line, { theta: Math.PI * 2 - .002, y: 540 - R0, duration: 1.1, ease: "power2.inOut", onUpdate: draw }, .05);
+tl.to(line, { x: ringX, duration: .7, ease: "power3.inOut", onUpdate: draw }, 1.25);
+PulliUI.words(tl, "#rv-name", 1.65); PulliUI.words(tl, "#rv-a", 2.15, .07); PulliUI.words(tl, "#rv-b", 2.7, .07);
+PulliUI.leave(tl, "#rv-name, #rv-a, #rv-b", 4.15);
+// The ring opens like an iris on the real app.
+tl.to("#rv-iris", { clipPath: `circle(1700px at ${ringX}px ${ringY}px)`, duration: .8, ease: "power3.in" }, 4.35);
+tl.set("#rv-line", { opacity: 0 }, 5.1);
+// The camera drifts to the Copy button and the pointer clicks it.
+tl.to("#rv-cam", { ...PulliUI.at(985, 583, 1.95, 1560, 860), duration: 1.3, ease: "power2.inOut" }, 4.75);
+tl.to("#rv-pt", { x: 980, y: 578, duration: .95, ease: "power3.inOut" }, 4.95);
+tl.to("#rv-pt", { scale: .84, duration: .07, yoyo: true, repeat: 1 }, 5.96);
+tl.to("#rv-pt", { opacity: 0, duration: .2 }, 6.25);
+// Into the running copy: the ring, close, climbing fast.
+tl.fromTo("#rv-cam", { ...PulliUI.at(467, 389, 2.3, 960, 540) }, { ...PulliUI.at(467, 389, 2.05, 640, 540), duration: 1.5, ease: "power3.out" }, 6.6);
+tl.set("#rv-fade", { className: "fill fade-r" }, 8.3);
+PulliUI.words(tl, "#rv-stop", 8.4);
+window.__timelines["reveal"] = tl;
+</script>
+</template>

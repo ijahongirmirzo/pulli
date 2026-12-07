@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Pulli</title>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <link rel="stylesheet" href="assets/ui.css">
+  <script src="assets/ui.js"></script>
+  <style>html, body { margin: 0; background: #000; } #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #000; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="58" data-width="1920" data-height="1080" data-fps="60">
+  <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="6" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+  <div id="reveal" data-composition-id="reveal" data-composition-src="compositions/reveal.html" data-start="6" data-duration="9.5" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+  <div id="cable" data-composition-id="cable" data-composition-src="compositions/cable.html" data-start="15.5" data-duration="7" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+  <div id="lid" data-composition-id="lid" data-composition-src="compositions/lid.html" data-start="22.5" data-duration="5.5" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+  <div id="quit" data-composition-id="quit" data-composition-src="compositions/quit.html" data-start="28" data-duration="5" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+  <div id="restart" data-composition-id="restart" data-composition-src="compositions/restart.html" data-start="33" data-duration="9" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+  <div id="payoff" data-composition-id="payoff" data-composition-src="compositions/payoff.html" data-start="42" data-duration="6.5" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+  <div id="endcard" data-composition-id="endcard" data-composition-src="compositions/endcard.html" data-start="48.5" data-duration="9.5" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+  <audio id="music" class="clip" src="assets/music/mix.wav" data-start="0" data-duration="58" data-track-index="10" data-volume="1"></audio>
+</div>
+<script>window.__timelines = window.__timelines || {}; window.__timelines["main"] = gsap.timeline({ paused: true });</script>
+</body>
+</html>

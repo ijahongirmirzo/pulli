@@ -1,0 +1,46 @@
+<template>
+<style>
+#root { position: absolute; inset: 0; background: #000; overflow: hidden; }
+#cb-rig { position: absolute; inset: 0; }
+.shot { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+#cb-say { left: 120px; top: 110px; font-size: 104px; }
+#cb-big { left: 1090px; top: 370px; width: 760px; font-size: 120px; color: #FFB547; }
+#cb-sub { top: 74px; font-size: 56px; }
+</style>
+<div id="root" data-composition-id="cable" data-width="1920" data-height="1080">
+  <div id="cb-rig" data-layout-allow-overflow>
+    <img id="cb-first" class="clip shot" src="assets/render/yank-first.jpg" data-start="0" data-duration="1.05" alt="">
+    <video id="cb-pull" class="clip shot" src="assets/render/yank.mp4" muted playsinline data-start="1.05" data-duration="0.9"></video>
+    <img id="cb-last" class="clip shot" src="assets/render/yank-last.jpg" data-start="1.95" data-duration="0.35" alt="">
+    <img id="cb-last2" class="clip shot" src="assets/render/yank-last.jpg" data-start="4.6" data-duration="0.15" alt="">
+    <video id="cb-back" class="clip shot" src="assets/render/replug.mp4" muted playsinline data-start="4.75" data-duration="0.5"></video>
+    <img id="cb-seated" class="clip shot" src="assets/render/yank-first.jpg" data-start="5.25" data-duration="0.4" alt="">
+  </div>
+  <p id="cb-say" class="type">Yank<br>the cable.</p>
+  <div id="cb-a" class="fill"><div id="cb-cam" class="cam"><video id="cb-v3" class="clip vid" src="assets/app/a3.mp4" muted playsinline data-start="2.3" data-duration="2.3"></video></div></div>
+  <div id="cb-c" class="fill"><div id="cb-cam2" class="cam"><video id="cb-v4" class="clip vid" src="assets/app/a4.mp4" muted playsinline data-start="5.65" data-duration="1.35"></video></div></div>
+  <p id="cb-big" class="type">Still 64%.</p>
+  <p id="cb-sub" class="type center">It carries on by itself.</p>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+PulliUI.words(tl, "#cb-say", .05);
+PulliUI.leave(tl, "#cb-say", .98);
+tl.to("#cb-rig", { keyframes: { x: [0, 10, -8, 5, -2, 0], y: [0, -7, 5, -3, 1, 0] }, duration: .28, ease: "none" }, 1.1);
+// The real app, at the moment it goes amber. Close on the ring, then the words it shows.
+gsap.set("#cb-cam", PulliUI.at(467, 389, 2.05, 640, 540));
+tl.set("#cb-a", { className: "fill fade-r" }, 2.3);
+PulliUI.words(tl, "#cb-big", 2.75);
+PulliUI.leave(tl, "#cb-big", 3.5);
+tl.set("#cb-a", { className: "fill" }, 3.7);
+tl.to("#cb-cam", { ...PulliUI.at(760, 340, 1.95, 960, 540), duration: .75, ease: "power2.inOut" }, 3.6);
+tl.to("#cb-a", { opacity: 0, duration: .12 }, 4.5);
+tl.to("#cb-rig", { keyframes: { y: [0, -5, 3, 0] }, duration: .16, ease: "none" }, 5.25);
+// Blue again: the real resume, on the file rows.
+gsap.set("#cb-cam2", PulliUI.at(700, 440, 1.75, 960, 620));
+tl.fromTo("#cb-c", { opacity: 0 }, { opacity: 1, duration: .1 }, 5.65);
+tl.to("#cb-cam2", { ...PulliUI.at(640, 440, 1.55, 960, 620), duration: 1.3, ease: "power1.out" }, 5.65);
+PulliUI.words(tl, "#cb-sub", 5.8, .07);
+window.__timelines["cable"] = tl;
+</script>
+</template>

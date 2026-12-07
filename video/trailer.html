@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pulli trailer</title>
+<style>
+@font-face { font-family: Jakarta; src: url(../Sources/Pulli/Resources/Fonts/PlusJakartaSans.ttf); font-weight: 200 800; }
+html, body { margin: 0; background: #000; overflow: hidden; }
+#stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #000; color: #fff;
+  font-family: Jakarta, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+#stage > * { position: absolute; left: 0; top: 0; }
+.text { width: 1920px; text-align: center; font-weight: 700; letter-spacing: -0.022em; line-height: 1.12; white-space: pre-line; will-change: transform, opacity, filter; }
+.text em { font-style: normal; color: #7E98FF; }
+.window { width: 1120px; height: 720px; border-radius: 15px; overflow: hidden; background: #111; transform-origin: 0 0;
+  box-shadow: 0 0 0 0.5px rgba(255,255,255,.26), 0 34px 120px rgba(0,0,0,.75); }
+.window img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.window i { position: absolute; top: 13px; width: 12px; height: 12px; border-radius: 50%; }
+.scrim { width: 1920px; height: 300px; background: linear-gradient(to top, transparent, rgba(0,0,0,.92) 58%); }
+.spot { width: 1920px; height: 1080px; background: radial-gradient(ellipse 760px 480px at 960px 640px, transparent 70%, rgba(0,0,0,.9) 100%); }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+// One timeline, drawn from scratch for any moment: seek(t) always gives the same picture, so frames
+// can be rendered in any order. Times are in seconds on a 120 BPM grid (a bar is 2 s), shared with
+// video/score.py: the music and the cuts are written against the same numbers.
+const STAGE = { w: 1920, h: 1080 };
+const stage = document.getElementById('stage');
+const BLUE = '#7E98FF', AMBER = '#FFB54D', GREEN = '#6FE39B';
+
+// Immediate-mode drawing: a drawing call claims its element by key; what no call claims is hidden.
+const cache = new Map();
+let claimed = new Set(), pending = [];
+function claim(key, make) {
+  let el = cache.get(key);
+  if (!el) { el = make(); stage.appendChild(el); cache.set(key, el); }
+  claimed.add(key);
+  el.style.display = 'block';
+  stage.appendChild(el); // Draw order is call order.
+  return el;
+}
+function setSrc(img, src) {
+  if (img.getAttribute('src') === src) return;
+  img.src = src;
+  pending.push(img.decode().catch(() => console.error('missing ' + src)));
+}
+
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const span = (t, a, b) => clamp((t - a) / (b - a));
+const mix = (a, b, x) => a + (b - a) * x;
+const outCubic = x => 1 - Math.pow(1 - x, 3);
+const outQuint = x => 1 - Math.pow(1 - x, 5);
+const inOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const spring = x => x >= 1 ? 1 : 1 - Math.exp(-7 * x) * Math.cos(11 * x);
+
+function glow(key, color, x, y, radius, opacity) {
+  const el = claim(key, () => document.createElement('div'));
+  el.style.cssText = `display:block;left:${x - radius}px;top:${y - radius}px;width:${radius * 2}px;height:${radius * 2}px;opacity:${opacity};
+    background:radial-gradient(circle,${color} 0%,transparent 68%)`;
+}
+
+function text(key, html, { y = 500, size = 84, opacity = 1, weight = 700, x = 0, align = 'center', color = '#fff', dy = 0, blur = 0, scale = 1, width = 1920 } = {}) {
+  const el = claim(key, () => { const e = document.createElement('div'); e.className = 'text'; return e; });
+  if (el.dataset.html !== html) { el.innerHTML = html; el.dataset.html = html; }
+  el.style.cssText = `display:block;left:${x}px;top:${y}px;width:${width}px;text-align:${align};font-size:${size}px;font-weight:${weight};color:${color};
+    opacity:${opacity};transform:translateY(${dy}px) scale(${scale});filter:${blur ? `blur(${blur}px)` : 'none'}`;
+}
+
+// A line that arrives and leaves: lt is the time since it started, dur its whole life.
+function line(key, html, lt, dur, opts = {}) {
+  const enter = outQuint(span(lt, 0, 0.55)), leave = span(lt, dur - 0.22, dur);
+  text(key, html, { ...opts, opacity: enter * (1 - leave), dy: (1 - enter) * 26, blur: (1 - enter) * 12 + leave * 8 });
+}
+
+function caption(key, html, lt, dur, scrim = false) {
+  if (scrim) {
+    const el = claim(key + '-scrim', () => { const e = document.createElement('div'); e.className = 'scrim'; return e; });
+    el.style.opacity = span(lt, 0, .3) * (1 - span(lt, dur - .2, dur));
+  }
+  line(key, html, lt, dur, { y: 62, size: 58 });
+}
+
+// The Mac window, seen by a camera. focus is the point of the window (0-1) that sits at the stage
+// point (cx, cy); zoom 1 is 1120 points at 1120 stage pixels.
+function win(key, src, { zoom = 1, focus = [.5, .5], cx = 960, cy = 540, rx = 0, ry = 0, opacity = 1, over = null, overMix = 0, lights = true } = {}) {
+  const el = claim(key, () => {
+    const e = document.createElement('div');
+    e.className = 'window';
+    e.innerHTML = `<img class="a"><img class="b"><i style="left:20px;background:#FF5F57"></i><i style="left:40px;background:#FEBC2E"></i><i style="left:60px;background:#28C840"></i>`;
+    return e;
+  });
+  const [a, b] = el.querySelectorAll('img');
+  setSrc(a, src);
+  if (over) { setSrc(b, over); b.style.display = 'block'; b.style.opacity = overMix; } else b.style.display = 'none';
+  const tx = cx - focus[0] * 1120 * zoom, ty = cy - focus[1] * 720 * zoom;
+  el.style.display = 'block';
+  el.style.opacity = opacity;
+  el.style.transformOrigin = `${focus[0] * 100}% ${focus[1] * 100}%`;
+  el.style.transform = `translate(${tx}px,${ty}px) perspective(2600px) rotateX(${rx}deg) rotateY(${ry}deg) scale(${zoom})`;
+  el.style.transformOrigin = '0 0';
+  el.style.transform = `perspective(2600px) translate(${tx}px,${ty}px) rotateX(${rx}deg) rotateY(${ry}deg) scale(${zoom})`;
+}
+
+function image(key, src, { x = 0, y = 0, w = 1920, h = 1080, opacity = 1, scale = 1, rotate = 0 } = {}) {
+  const el = claim(key, () => document.createElement('img'));
+  setSrc(el, src);
+  el.style.cssText = `display:block;left:${x}px;top:${y}px;width:${w}px;height:${h}px;opacity:${opacity};transform:scale(${scale}) rotate(${rotate}deg)`;
+}
+
+const seq = (name, frame) => `assets/art/${name}-${String(Math.round(frame)).padStart(3, '0')}.png`;
+const copying = f => `assets/flow/03-copying-${String(Math.round(clamp(f) * 119)).padStart(3, '0')}.jpg`;
+const resuming = f => `assets/flow/05-resuming-${String(Math.round(clamp(f) * 79)).padStart(3, '0')}.jpg`;
+const ui = name => `assets/ui/${name}.jpg`;
+
+function pointer(x, y, press = 0) {
+  const el = claim('pointer', () => {
+    const e = document.createElement('div');
+    e.innerHTML = `<svg width="46" height="46" viewBox="0 0 24 24"><path d="M5 2.5v17l4.7-4.4 3 6.6 3-1.3-3-6.5h6.4z" fill="#000" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
+    return e;
+  });
+  el.style.cssText = `display:block;left:${x}px;top:${y}px;transform:scale(${1 - press * .16});transform-origin:15% 8%;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))`;
+}
+
+function ring(key, cx, cy, radius, fraction, color, width = 12, opacity = 1) {
+  const el = claim(key, () => {
+    const e = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    e.setAttribute('width', 1920); e.setAttribute('height', 1080);
+    e.innerHTML = `<circle fill="none" stroke="rgba(255,255,255,.14)"/><circle class="v" fill="none" stroke-linecap="round"/>`;
+    return e;
+  });
+  el.style.opacity = opacity;
+  for (const c of el.children) { c.setAttribute('cx', cx); c.setAttribute('cy', cy); c.setAttribute('r', radius); c.setAttribute('stroke-width', width); }
+  const v = el.querySelector('.v'), round = 2 * Math.PI * radius;
+  v.setAttribute('stroke', color);
+  v.setAttribute('stroke-dasharray', `${round * fraction} ${round}`);
+  v.setAttribute('transform', `rotate(-90 ${cx} ${cy})`);
+  v.style.filter = `drop-shadow(0 0 16px ${color})`;
+}
+
+const scenes = [];
+const scene = (start, end, draw) => scenes.push({ start, end, draw });
+
+// HOOK: the phone turns out of the dark while its photos light up.
+scene(0, 8, lt => {
+  const out = 1 - span(lt, 7.5, 8);
+  const shift = inOut(span(lt, 2, 3.3));
+  glow('hook-glow', 'rgba(70,110,255,.42)', 960 - shift * 380, 540, 760, span(lt, 1, 5) * out);
+  const size = 1560;
+  image('hook-phone', seq('turn', span(lt, 0, 6.2) ** 1.7 * 119), { x: 960 - shift * 380 - size / 2, y: 540 - size / 2 + 40, w: size, h: size, opacity: span(lt, .2, 1.8) * out });
+  if (lt > 3.4 && lt < 5.6) line('hook-1', 'All your photos.', lt - 3.4, 2.2, { x: 930, width: 960, align: 'left', y: 490, size: 80 });
+  if (lt > 5.6) line('hook-2', 'Stuck on your phone.', lt - 5.6, 2.4, { x: 930, width: 960, align: 'left', y: 490, size: 80 });
+});
+
+// PROMISE, on black, with the cord drawing itself under the words.
+scene(8, 12, lt => {
+  if (lt < 2) line('promise-1', 'From your Android phone.', lt, 2, { y: 470, size: 96 });
+  else {
+    line('promise-2', 'To your <em>Mac.</em>', lt - 2, 2, { y: 470, size: 96 });
+    const grow = outCubic(span(lt, 2.1, 3.3));
+    const el = claim('promise-cord', () => document.createElement('div'));
+    el.style.cssText = `display:block;left:${960 - grow * 330}px;top:610px;width:${grow * 660}px;height:3px;border-radius:2px;background:${BLUE};box-shadow:0 0 22px ${BLUE};opacity:${1 - span(lt, 3.8, 4)}`;
+  }
+});
+
+// PLUG IN: waiting, then the phone is found.
+scene(12, 18, lt => {
+  const rise = outQuint(span(lt, 0, 1.1));
+  glow('plug-glow', 'rgba(60,90,230,.30)', 960, 620, 900, span(lt, 0, 1));
+  win('plug-win', 'assets/flow/01-waiting.jpg', {
+    zoom: mix(1.2, 1.28, inOut(span(lt, 0, 6))), cy: 634 + (1 - rise) * 500, rx: (1 - rise) * 16, opacity: span(lt, 0, .3),
+    over: ui('overview-connected-note'), overMix: span(lt, 2.5, 2.8),
+  });
+  if (lt < 2.5) caption('plug-1', 'Plug in.', lt, 2.5);
+  else caption('plug-2', 'No app on the phone.', lt - 2.5, 3.5);
+});
+
+// WHAT'S NEW: the camera goes to the first card.
+scene(18, 22, lt => {
+  const push = inOut(span(lt, 0, 1.4));
+  win('new-win', ui('overview-connected-note'), { zoom: mix(1.28, 2.05, push), cx: mix(960, 610, push), cy: mix(634, 590, push), focus: [mix(.5, .225, push), mix(.5, .29, push)] });
+  caption('new-1', 'One click copies only what\'s new.', lt, 4);
+});
+
+// BROWSE
+scene(22, 26, lt => {
+  const slide = outQuint(span(lt, 0, .8));
+  win('browse-win', ui('browse'), { zoom: 1.28, cy: 634, cx: 960 + (1 - slide) * 700, ry: (slide - 1) * 14, opacity: span(lt, 0, .2), over: ui('browse-icons'), overMix: span(lt, 2, 2.3) });
+  if (lt < 2) caption('browse-1', 'Browse it like Finder.', lt, 2);
+  else caption('browse-2', 'Drag and drop. Both ways.', lt - 2, 2);
+});
+
+// COPY: the pointer goes to the button and clicks.
+scene(26, 30, lt => {
+  const push = inOut(span(lt, .2, 2.2)), whip = span(lt, 3.5, 4) ** 3;
+  const zoom = mix(1, 1.75, push) * mix(1, 9, whip);
+  const focus = [mix(.5, .884, push), mix(.5, .892, push)];
+  const cx = mix(960, 1500, push), cy = mix(540, 860, push);
+  win('copy-win', 'assets/flow/02-ready.jpg', { zoom: zoom * mix(1.28, 1, push), focus, cx, cy, opacity: 1 });
+  const travel = inOut(span(lt, .8, 2.5)), press = span(lt, 2.5, 2.6) * (1 - span(lt, 2.7, 2.9));
+  pointer(mix(1000, 1500, travel), mix(420, 860, travel), press);
+  const ripple = span(lt, 2.55, 3.4);
+  if (ripple > 0 && ripple < 1) ring('copy-ripple', 1500, 860, 90 + ripple * 240, 1, '#fff', 3, (1 - ripple) * .8);
+  if (lt < 2.4) caption('copy-1', 'Click Copy. Walk away.', lt, 2.4, true);
+  claim('copy-flash', () => document.createElement('div')).style.cssText = `display:block;width:1920px;height:1080px;background:#fff;opacity:${whip}`;
+});
+
+// COPYING: the real ring climbs to 62%.
+scene(30, 36, lt => {
+  const wash = 1 - span(lt, 0, .35);
+  win('run-win', copying(span(lt, 0, 5.4) ** 1.2), { zoom: mix(1.42, 1.72, span(lt, 0, 6)), focus: [mix(.5, .46, inOut(span(lt, 0, 6))), .5] });
+  claim('run-flash', () => document.createElement('div')).style.cssText = `display:block;width:1920px;height:1080px;background:#fff;opacity:${wash}`;
+  if (lt > .6 && lt < 4.2) caption('run-0', 'Saved block by block.', lt - .6, 3.6, true);
+  if (lt > 4.4) {
+    const dim = claim('run-dim', () => document.createElement('div'));
+    dim.style.cssText = `display:block;width:1920px;height:1080px;background:#000;opacity:${span(lt, 4.4, 5) * .93}`;
+    line('run-1', 'And then...', lt - 4.4, 1.6, { y: 480, size: 96 });
+  }
+});
+
+// THE PULL: 36 close-up, 37 the cable comes out, the music stops dead.
+const shake = t => t < 0 || t > .45 ? [0, 0] : [Math.sin(t * 90) * 16 * (1 - t / .45), Math.cos(t * 71) * 12 * (1 - t / .45)];
+scene(36, 42.5, lt => {
+  const pull = span(lt, 1, 1.9), [sx, sy] = shake(lt - 1.12);
+  const out = 1;
+  glow('pull-blue', 'rgba(70,110,255,.40)', 800, 200, 820, span(lt, 0, .5) * (1 - span(pull, .2, .34)));
+  glow('pull-amber', 'rgba(255,165,60,.30)', 800, 200, 820, span(pull, .25, .5) * out * (.8 + .2 * Math.sin(lt * 3)));
+  const scale = mix(1.02, 1.1, span(lt, 0, 6.5));
+  image('pull-art', seq('pull', pull * 59), { x: sx, y: sy, scale, opacity: span(lt, 0, .15) * out });
+  if (lt > 2.2 && lt < 4.2) line('pull-1', 'The cable\ncame out.', lt - 2.2, 2, { x: 1190, width: 700, align: 'left', y: 300, size: 76 });
+  if (lt > 4.2) line('pull-2', 'Most copies\nstart over\nfrom zero.', lt - 4.2, 2.3, { x: 1190, width: 700, align: 'left', y: 250, size: 76 });
+});
+
+// PULLI WAITS: the amber screen, 62% and safe.
+scene(42.5, 46, lt => {
+  const out = 1 - span(lt, 3.3, 3.5), push = inOut(span(lt, .3, 3.5));
+  glow('wait-glow', 'rgba(255,165,60,.26)', 960, 560, 1000, (.75 + .25 * Math.sin(lt * 4)) * out);
+  win('wait-win', 'assets/flow/04-unplugged.jpg', { zoom: mix(1.26, 1.62, push), cx: mix(960, 1020, push), cy: 634, focus: [mix(.5, .62, push), .5], opacity: out });
+  if (lt < 1.75) caption('wait-1', 'Pulli just <span style="color:#FFB54D">waits.</span>', lt, 1.75);
+  else caption('wait-2', 'Everything copied is safe.', lt - 1.75, 1.75, true);
+});
+
+// BACK IN: the same close-up played backwards, ending with the click at 47.5.
+scene(46, 48, lt => {
+  const back = span(lt, .3, 1.5) ** 2.2;
+  const [sx, sy] = shake(lt - 1.5);
+  const lit = span(back, .72, .9);
+  glow('back-amber', 'rgba(255,165,60,.30)', 800, 200, 820, 1 - lit);
+  glow('back-blue', 'rgba(70,110,255,.46)', 800, 200, 820, lit);
+  image('back-art', seq('pull', (1 - back) * 59), { x: sx * .5, y: sy * .5, scale: 1.1, opacity: span(lt, 0, .2) });
+  claim('back-flash', () => document.createElement('div')).style.cssText = `display:block;width:1920px;height:1080px;background:#fff;opacity:${span(lt, 1.8, 2) * .9}`;
+});
+
+// CARRIES ON: the ring climbs from 62% to the end.
+scene(48, 54, lt => {
+  const wash = 1 - span(lt, 0, .4);
+  glow('on-glow', 'rgba(70,110,255,.30)', 960, 620, 1000, 1);
+  win('on-win', resuming(span(lt, .2, 5.9)), { zoom: mix(1.26, 1.32, span(lt, 0, 6)), cy: 634 });
+  claim('on-flash', () => document.createElement('div')).style.cssText = `display:block;width:1920px;height:1080px;background:#fff;opacity:${wash * .9}`;
+  if (lt < 3.2) caption('on-1', 'It carries on <em>from the exact byte.</em>', lt, 3.2);
+  else caption('on-2', 'By itself. In any port.', lt - 3.2, 2.8);
+});
+
+// DONE
+scene(54, 60, lt => {
+  const pop = spring(span(lt, 0, 1));
+  glow('done-glow', 'rgba(80,220,130,.30)', 960, 600, 1000, span(lt, 0, .5) * (1 - span(lt, 5.7, 6)));
+  const push = inOut(span(lt, 2.8, 4.2));
+  win('done-win', 'assets/flow/06-done.jpg', { zoom: mix(mix(1.22, 1.28, pop), 1.86, push), cx: mix(960, 800, push), cy: mix(634, 640, push), focus: [mix(.5, .62, push), mix(.5, .44, push)], opacity: 1 - span(lt, 5.7, 6) });
+  if (lt < 3) caption('done-1', 'Every byte <span style="color:#6FE39B">checked.</span>', lt, 3);
+  else caption('done-2', 'A fingerprint for every file.', lt - 3, 2.9, true);
+});
+
+// WHATEVER HAPPENS: one line per interruption, the ring keeps going.
+const troubles = ['Cable pulled.', 'Phone locked.', 'Lid closed.', 'Pulli force-quit.', 'Mac restarted.', 'Disk full.'];
+scene(60, 66, lt => {
+  const step = 1, index = Math.floor(lt / step);
+  troubles.forEach((label, i) => {
+    const on = lt - i * step;
+    if (on < 0) return;
+    const enter = outQuint(span(on, 0, .45));
+    text('t-' + i, label, { x: 210, width: 900, align: 'left', y: 188 + i * 118, size: 72, opacity: enter * (i === index ? 1 : .38), dy: (1 - enter) * 22 });
+  });
+  const hold = (lt / step) % 1;
+  const fraction = clamp((Math.min(index, 5) + clamp((hold - .34) / .66)) / 6);
+  const cx = 1340, cy = 540, r = 340, size = 1200;
+  const flash = lt < step * 6 ? 1 - span(hold, .12, .34) : 0;
+  glow('t-glow', 'rgba(70,110,255,.30)', cx, cy, 700, 1);
+  ring('t-ring', cx, cy, r, fraction, flash > .5 ? AMBER : '#4F74FF', 16);
+  image('t-phone', seq('turn', 119), { x: cx - size / 2, y: cy - size / 2 + 24, w: size, h: size });
+});
+scene(66, 68, lt => {
+  line('finish', 'A copy that has started\n<em>will finish.</em>', lt, 2, { y: 400, size: 104 });
+});
+
+// AND MORE: quick cuts, one a bar.
+const quick = (start, src, label, length, focus = [.5, .5], zoom = 1.28, spot = false, cx = 960) => scene(start, start + length, lt => {
+  const enter = outQuint(span(lt, 0, .6));
+  glow('q-glow-' + start, 'rgba(70,110,255,.26)', 960, 620, 1000, 1);
+  win('q-win-' + start, src, { zoom: mix(zoom * .95, zoom, enter) + lt * .012, cx, cy: 634, focus, ry: (1 - enter) * -10, opacity: span(lt, 0, .15) });
+  if (spot) claim('q-spot-' + start, () => { const e = document.createElement('div'); e.className = 'spot'; return e; }).style.display = 'block';
+  caption('q-cap-' + start, label, lt, length, zoom > 1.5 && !spot);
+});
+quick(68, ui('storagemap'), 'See what fills your phone.', 2.5);
+quick(70.5, ui('freeup-confirm'), 'Free up space. Safely.', 2.5, [.6, .52], 2.15, true);
+quick(73, ui('overview-sd'), 'SD cards too.', 2, [.66, .7], 1.9, false, 1240);
+// The real panel, hanging from a menu bar.
+scene(75, 78, lt => {
+  const enter = outQuint(span(lt, .25, .95));
+  const wall = claim('menu-wall', () => document.createElement('div'));
+  wall.style.cssText = 'display:block;width:1920px;height:1080px;background:radial-gradient(1200px 800px at 1500px 200px,#28367C,#0B0E1E 72%)';
+  const bar = claim('menu-bar', () => {
+    const e = document.createElement('div');
+    e.innerHTML = `<div style="width:1920px;height:44px;background:rgba(10,12,26,.5);backdrop-filter:blur(30px);display:flex;align-items:center;justify-content:flex-end;gap:30px;padding-right:32px;box-sizing:border-box;font-size:19px;font-weight:600">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v14M6 12l6 6 6-6"/></svg>
+      <span>Sun 1 Nov</span><span>18:45</span></div>`;
+    return e;
+  });
+  bar.style.display = 'block';
+  const w = 534, h = 840, x = 1920 - w - 196, y = 54;
+  const panel = claim('menu-panel', () => {
+    const e = document.createElement('div');
+    e.innerHTML = '<img style="width:100%;height:100%;display:block">';
+    setSrc(e.firstChild, 'assets/ui/menubar.png');
+    return e;
+  });
+  panel.style.cssText = `display:block;left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:22px;overflow:hidden;box-shadow:0 0 0 .5px rgba(255,255,255,.25),0 30px 90px rgba(0,0,0,.6);
+    opacity:${span(lt, .25, .45)};transform-origin:60% 0;transform:translateY(${(1 - enter) * -24}px) scale(${mix(.94, 1, enter)})`;
+  line('menu-cap', 'Right in your\nmenu bar.', lt - .2, 2.8, { x: 200, width: 900, align: 'left', y: 440, size: 84 });
+});
+
+// PRIVACY: hard cuts on the beat.
+scene(78, 82, lt => {
+  if (lt < 1.5) text('p-1', 'No account.', { y: 480, size: 104 });
+  else if (lt < 3) text('p-2', 'No analytics.', { y: 480, size: 104 });
+  else text('p-3', 'Nothing sent anywhere.', { y: 480, size: 104 });
+});
+
+// END CARD
+scene(82, 92, lt => {
+  const out = 1 - span(lt, 9, 9.8);
+  const pop = spring(span(lt, 0, 1.2));
+  glow('end-glow', 'rgba(70,110,255,.34)', 960, 390, 620, span(lt, 0, 1.4) * out);
+  const size = 380;
+  image('end-icon', '../docs/images/pulli-icon.png', { x: 960 - size / 2, y: 190, w: size, h: size, scale: mix(.6, 1, pop), opacity: span(lt, 0, .3) * out });
+  const fade = (key, html, at, opts) => { if (lt > at) { const e = outQuint(span(lt, at, at + .6)); text(key, html, { ...opts, opacity: e * out, dy: (1 - e) * 18 }); } };
+  fade('end-name', 'Pulli', 1.2, { y: 566, size: 110, weight: 800 });
+  fade('end-free', 'Free. Open source.', 2.6, { y: 704, size: 52, weight: 600 });
+  fade('end-who', 'For Android phones and Apple silicon Macs.', 3.6, { y: 778, size: 32, weight: 500, color: 'rgba(255,255,255,.72)' });
+  fade('end-url', 'getpulli.com', 4.6, { y: 846, size: 44, weight: 700, color: BLUE });
+  fade('end-legal', 'Mac and macOS are trademarks of Apple Inc. Android is a trademark of Google LLC. Other names shown belong to their owners.', 5.6,
+    { y: 1012, size: 17, weight: 500, color: 'rgba(255,255,255,.42)' });
+});
+
+window.DURATION = 92;
+window.seek = async t => {
+  claimed = new Set(); pending = [];
+  for (const s of scenes) if (t >= s.start && t < s.end) s.draw(t - s.start, s.end - s.start);
+  for (const [key, el] of cache) if (!claimed.has(key)) el.style.display = 'none';
+  await Promise.all(pending);
+};
+window.ready = document.fonts.load('700 40px Jakarta').then(() => seek(0));
+</script>
+</body>
+</html>

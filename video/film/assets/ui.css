@@ -1,0 +1,51 @@
+@font-face { font-family: "Plus Jakarta Sans"; src: url("fonts/PlusJakartaSans.ttf"); font-weight: 200 800; }
+.pw, .pw *, .type { font-family: "Plus Jakarta Sans", sans-serif; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+.type { position: absolute; font-weight: 700; letter-spacing: -0.038em; line-height: 1.06; margin: 0; color: #fff; }
+.type .w { display: inline-block; white-space: pre; }
+.center { left: 0; width: 1920px; text-align: center; }
+.dim { color: rgba(255,255,255,.55); font-weight: 500; letter-spacing: -0.015em; }
+.fade-b { -webkit-mask-image: linear-gradient(#000 62%, transparent 96%); }
+.spot { -webkit-mask-image: radial-gradient(ellipse 62% 66% at 50% 50%, #000 58%, transparent 100%); }
+.fill { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+.ground { position: absolute; inset: 0; }
+.full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+
+/* The Pulli window: 1120 x 720 points, laid out as in the real app. */
+.pw { position: absolute; left: 0; top: 0; width: 1120px; height: 720px; border-radius: 15px; overflow: hidden; color: #fff; transform-origin: 0 0;
+  background: linear-gradient(160deg, #202125, #141519); box-shadow: inset 0 0 0 1px rgba(255,255,255,.13); }
+.pw .lights i { position: absolute; top: 13px; width: 12px; height: 12px; border-radius: 50%; }
+.pw .bar-title { position: absolute; top: 15px; left: 219px; right: 0; text-align: center; font-size: 14px; font-weight: 600; color: rgba(255,255,255,.72); }
+.pw .side { position: absolute; left: 0; top: 0; bottom: 0; width: 219px; border-right: 1px solid rgba(255,255,255,.08); }
+.pw .nav { position: absolute; left: 14px; width: 192px; height: 44px; border-radius: 13px; display: flex; align-items: center; gap: 12px; padding-left: 14px; font-size: 15px; font-weight: 500; }
+.pw .nav.on { background: rgba(255,255,255,.1); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
+.pw .nav svg { width: 20px; height: 20px; }
+.pw .badge { margin-left: auto; margin-right: 14px; min-width: 22px; height: 22px; border-radius: 11px; background: rgba(255,176,60,.28); text-align: center; line-height: 22px; font-size: 12px; font-weight: 700; }
+.pw .panel { position: absolute; left: 261px; top: 76px; width: 819px; height: 604px; border-radius: 26px; background: linear-gradient(150deg, rgba(255,255,255,.13), rgba(255,255,255,.05)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+.pw .ring { position: absolute; left: 35px; top: 136px; width: 330px; height: 330px; }
+.pw .ring svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+.pw .ring img { position: absolute; }
+.pw .pill { position: absolute; left: 50%; bottom: -2px; transform: translateX(-50%); padding: 5px 14px; border-radius: 99px; font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; background: #3a3b42; box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); }
+.pw .right { position: absolute; left: 400px; top: 0; bottom: 0; width: 385px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+.pw h3 { margin: 0; font-size: 30px; font-weight: 400; letter-spacing: -0.3px; line-height: 1.14; }
+.pw .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.pw .chip { padding: 5px 12px; border-radius: 99px; background: rgba(255,255,255,.14); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pw .row { display: flex; align-items: center; height: 48px; font-size: 16px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.pw .row .ic { width: 24px; height: 30px; border-radius: 3px; background: #E9EAEE; margin-right: 18px; flex: none; }
+.pw .row .sz { margin-left: auto; color: rgba(255,255,255,.72); font-size: 15px; }
+.pw .row .st { width: 34px; text-align: right; font-size: 18px; }
+.pw .foot { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: 4px; }
+.pw .btn { padding: 7px 14px; border-radius: 10px; background: rgba(255,255,255,.1); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); font-size: 14px; font-weight: 600; }
+.pw .hint { margin-right: auto; font-size: 13px; color: rgba(255,255,255,.72); line-height: 1.25; max-width: 200px; }
+.pw .p { margin: 0; font-size: 15px; line-height: 1.34; color: rgba(255,255,255,.78); }
+.pw .fact { display: flex; justify-content: space-between; gap: 14px; padding: 11px 0; border-top: 1px solid rgba(255,255,255,.12); font-size: 14px; font-variant-numeric: tabular-nums; }
+.pw .fact b { font-weight: 600; white-space: nowrap; }
+.pw .dot { width: 11px; height: 11px; border-radius: 50%; background: #FFB547; margin-right: 9px; flex: none; }
+.pw .stat { margin-right: auto; display: flex; align-items: center; font-size: 13px; color: rgba(255,255,255,.78); }
+
+.cursor { position: absolute; left: 0; top: 0; width: 58px; height: 58px; }
+
+.cam { position: absolute; left: 0; top: 0; width: 1240px; height: 760px; transform-origin: 0 0; }
+.vid { position: absolute; left: 0; top: 0; width: 1240px; height: 760px; object-fit: fill; }
+.fade-r { -webkit-mask-image: linear-gradient(90deg, #000 50%, transparent 56%); }
+.fade-all { -webkit-mask-image: radial-gradient(ellipse 72% 76% at 50% 50%, #000 60%, transparent 100%); }
+.pt { position: absolute; left: 0; top: 0; width: 44px; height: 44px; }

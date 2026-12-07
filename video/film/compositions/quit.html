@@ -1,0 +1,55 @@
+<template>
+<style>
+#root { position: absolute; inset: 0; background: #000; overflow: hidden; }
+#qt-say { top: 72px; font-size: 96px; }
+#qt-cap { top: 72px; font-size: 64px; }
+#qt-still, #qt-keep { position: absolute; left: 0; top: 0; }
+#qt-dlg { position: absolute; left: 1230px; top: 330px; width: 590px; border-radius: 20px; background: #26272C; color: #fff; padding: 28px 30px; font-family: "Plus Jakarta Sans", sans-serif; box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); opacity: 0; }
+#qt-dlg h4 { margin: 0 0 8px; font-size: 26px; font-weight: 700; }
+#qt-dlg p { margin: 0 0 16px; font-size: 21px; line-height: 1.3; color: rgba(255,255,255,.62); }
+#qt-dlg .li { display: flex; align-items: center; gap: 12px; height: 54px; padding: 0 14px; border-radius: 9px; font-size: 25px; font-weight: 500; }
+#qt-dlg .li img { width: 34px; height: 34px; }
+#qt-dlg .sel { background: #2F6BEF; }
+#qt-dlg .go { margin: 16px 0 0 auto; width: 176px; height: 50px; border-radius: 10px; background: #2F6BEF; text-align: center; line-height: 50px; font-size: 23px; font-weight: 600; }
+#qt-dock { position: absolute; left: 860px; top: 440px; width: 200px; height: 200px; opacity: 0; }
+#qt-dock img { width: 200px; height: 200px; }
+#qt-cur { z-index: 5; }
+</style>
+<div id="root" data-composition-id="quit" data-width="1920" data-height="1080">
+  <div id="qt-keep" class="fill"><div id="qt-cam" class="cam"><img id="qt-img" class="vid" src="assets/app/win-quit.jpg" alt=""></div></div>
+  <div id="qt-back" class="fill"><div id="qt-cam2" class="cam"><video id="qt-v6" class="clip vid" src="assets/app/a6.mp4" muted playsinline data-start="3" data-duration="2"></video></div></div>
+  <p id="qt-say" class="type center">Force quit.</p>
+  <div id="qt-dlg">
+    <h4>Force Quit Applications</h4>
+    <p>If an app doesn't respond for a while, select its name and click Force Quit.</p>
+    <div class="li">Finder</div>
+    <div class="li sel"><img src="assets/art/pulli-icon.png" alt="">Pulli</div>
+    <div class="li">Safari</div>
+    <div class="go">Force Quit</div>
+  </div>
+  <div id="qt-dock"><img id="qt-icon" src="assets/art/pulli-icon.png" alt=""></div>
+  <p id="qt-cap" class="type center">From the last saved block.</p>
+  <div id="qt-cur" class="cursor"></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+document.querySelector("#qt-cur").innerHTML = PulliUI.cursor;
+gsap.set("#qt-cam", PulliUI.at(620, 380, .9, 620, 620));
+gsap.set("#qt-cam2", PulliUI.at(620, 380, 1.2, 960, 620));
+gsap.set("#qt-back", { opacity: 0 });
+PulliUI.words(tl, "#qt-say", .05);
+tl.fromTo("#qt-dlg", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: .3, ease: "power2.out" }, .3);
+tl.fromTo("#qt-cur", { x: 1980, y: 1100 }, { x: 1700, y: 690, duration: .85, ease: "power3.inOut" }, .55);
+tl.to("#qt-cur", { scale: .85, duration: .06, yoyo: true, repeat: 1 }, 1.68);
+tl.set("#qt-keep", { opacity: 0 }, 1.72);
+tl.to("#qt-dlg, #qt-say", { opacity: 0, duration: .12 }, 1.72);
+tl.fromTo("#qt-dock", { opacity: 0, filter: "blur(14px)", scale: .9 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: .4, ease: "expo.out" }, 2.1);
+tl.to("#qt-cur", { x: 975, y: 545, duration: .5, ease: "power3.inOut" }, 2.1);
+tl.to("#qt-cur", { scale: .85, duration: .06, yoyo: true, repeat: 1 }, 2.58);
+tl.to("#qt-icon", { scale: .92, duration: .08, yoyo: true, repeat: 1 }, 2.62);
+tl.fromTo("#qt-back", { opacity: 0, scale: .1, transformOrigin: "960px 540px" }, { opacity: 1, scale: 1, duration: .5, ease: "expo.out" }, 3.0);
+tl.to("#qt-cur, #qt-dock", { opacity: 0, duration: .2 }, 3.1);
+PulliUI.words(tl, "#qt-cap", 3.25, .07);
+window.__timelines["quit"] = tl;
+</script>
+</template>

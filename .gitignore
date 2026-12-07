@@ -17,3 +17,16 @@ design/project/
 # scripts/make-app.sh output
 build/
 
+
+# video/render-assets.sh and video/render.py output
+video/assets/
+video/out/
+# The HyperFrames film's media: sound effects from the HyperFrames plugin, the licensed music, Blender
+# renders, filmed takes and drafts (video/README.md says how to get them back)
+video/film/assets/sfx/
+video/film/assets/music/
+video/film/assets/render/
+video/film/assets/app/
+video/film/renders/
+video/film/.hyperframes/
+video/film/node_modules/
