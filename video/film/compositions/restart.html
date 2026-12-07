@@ -1,0 +1,44 @@
+<template>
+<style>
+#root { position: absolute; inset: 0; background: #000; overflow: hidden; }
+#rs-say { left: 760px; top: 400px; font-size: 130px; }
+#rs-bg { position: absolute; left: 0; top: 0; }
+#rs-bar { position: absolute; left: 0; top: 0; width: 1920px; height: 52px; background: #17181B; color: #fff; font-family: "Plus Jakarta Sans", sans-serif; font-size: 23px; font-weight: 700; line-height: 52px; padding-left: 36px; box-sizing: border-box; }
+#rs-menu { position: absolute; left: 20px; top: 58px; width: 420px; border-radius: 14px; background: #26272C; color: #fff; padding: 8px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.15); font-family: "Plus Jakarta Sans", sans-serif; font-size: 25px; font-weight: 500; }
+#rs-menu div { height: 50px; line-height: 50px; padding: 0 14px; border-radius: 8px; }
+
+#rs-boot { position: absolute; left: 780px; top: 620px; width: 360px; height: 6px; border-radius: 3px; background: #2C2D31; opacity: 0; overflow: hidden; }
+#rs-boot i { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: #fff; transform-origin: 0 50%; }
+#rs-open { opacity: 0; }
+#rs-cap { top: 72px; font-size: 64px; }
+#rs-cur { z-index: 5; }
+</style>
+<div id="root" data-composition-id="restart" data-width="1920" data-height="1080">
+  <div id="rs-bar">Pulli</div>
+  <div id="rs-menu"><div>About This Mac</div><div>System Settings…</div><div>Sleep</div><div id="rs-pick" >Restart…</div><div>Shut Down…</div></div>
+  <p id="rs-say" class="type">Restart<br>the Mac.</p>
+  <div id="rs-boot"><i id="rs-fill"></i></div>
+  <div id="rs-open" class="fill"><div id="rs-cam" class="cam"><video id="rs-v7" class="clip vid" src="assets/app/a7.mp4" muted playsinline data-start="2.15" data-duration="6.85"></video></div></div>
+  <p id="rs-cap" class="type center">Picks up when Pulli opens.</p>
+  <div id="rs-cur" class="cursor"></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+document.querySelector("#rs-cur").innerHTML = PulliUI.cursor;
+gsap.set("#rs-cam", PulliUI.at(620, 380, 1.2, 960, 620));
+PulliUI.words(tl, "#rs-say", .05);
+tl.fromTo("#rs-cur", { x: 900, y: 860 }, { x: 240, y: 228, duration: .72, ease: "power3.inOut" }, .1);
+tl.set("#rs-pick", { backgroundColor: "#2F6BEF" }, .74);
+tl.to("#rs-cur", { scale: .85, duration: .06, yoyo: true, repeat: 1 }, .96);
+tl.set("#rs-cur, #rs-say, #rs-menu, #rs-bar", { opacity: 0 }, 1.02);
+tl.set("#rs-boot", { opacity: 1 }, 1.25);
+tl.fromTo("#rs-fill", { scaleX: 0 }, { scaleX: 1, duration: .85, ease: "power1.inOut" }, 1.25);
+tl.set("#rs-boot", { opacity: 0 }, 2.15);
+tl.set("#rs-open", { opacity: 1 }, 2.15);
+PulliUI.words(tl, "#rs-cap", 2.5, .07);
+PulliUI.leave(tl, "#rs-cap", 4.55);
+// One long push, the ring growing until it fills the frame as it closes.
+tl.to("#rs-cam", { ...PulliUI.at(467, 389, 2.6, 960, 540), duration: 5.9, ease: "sine.inOut" }, 2.7);
+window.__timelines["restart"] = tl;
+</script>
+</template>

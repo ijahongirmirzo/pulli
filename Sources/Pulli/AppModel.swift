@@ -188,6 +188,8 @@ final class AppModel {
     init(mock: Bool, journalURL: URL? = nil) {
         self.mock = mock
         self.journalURL = journalURL
+        // Trailer filming: after a relaunch, open straight on the running copy.
+        if ProcessInfo.processInfo.environment["PULLI_START_ON_COPIES"] == "1" { section = .copies }
     }
 
     /// A model with fixed state and no engine (snapshots of the screens).

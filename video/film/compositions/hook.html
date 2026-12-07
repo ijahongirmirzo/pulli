@@ -1,0 +1,40 @@
+<template>
+<style>
+#root { position: absolute; inset: 0; background: #000; overflow: hidden; }
+#hook-label { left: 0; top: 214px; font-size: 40px; }
+#hook-num { top: 280px; font-size: 300px; font-variant-numeric: tabular-nums; }
+#hook-track { position: absolute; left: 360px; top: 690px; width: 1200px; height: 10px; border-radius: 5px; background: #242428; overflow: hidden; }
+#hook-fill { position: absolute; left: 0; top: 0; height: 100%; width: 100%; border-radius: 5px; background: #fff; transform-origin: 0 50%; }
+#hook-fail { top: 744px; font-size: 40px; color: #FF453A; opacity: 0; font-weight: 600; letter-spacing: -0.015em; }
+#hook-over { top: 360px; font-size: 200px; }
+</style>
+<div id="root" data-composition-id="hook" data-width="1920" data-height="1080">
+  <p id="hook-label" class="type center dim">Copying 1,240 files</p>
+  <p id="hook-num" class="type center">91%</p>
+  <div id="hook-track"><div id="hook-fill"></div></div>
+  <p id="hook-fail" class="type center">Connection lost.</p>
+  <p id="hook-over" class="type center">Start over?</p>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+const bar = { f: .91 };
+const show = () => { document.querySelector("#hook-num").textContent = Math.round(bar.f * 100) + "%"; gsap.set("#hook-fill", { scaleX: bar.f }); };
+const run = (to, at, dur, ease) => tl.to(bar, { f: to, duration: dur, ease, onUpdate: show }, at);
+const fail = at => {
+  tl.set("#hook-fill", { backgroundColor: "#FF453A" }, at).set("#hook-num", { color: "#FF453A" }, at).set("#hook-fail", { opacity: 1 }, at);
+  tl.to(bar, { f: 0, duration: .22, ease: "power3.in", onUpdate: show }, at + .3);
+  tl.set("#hook-fill", { backgroundColor: "#fff" }, at + .56).set("#hook-num", { color: "#fff" }, at + .56).set("#hook-fail", { opacity: 0 }, at + .56);
+};
+tl.set("#hook-fill", { scaleX: .91 }, 0);
+run(.97, 0, 1.2, "power2.out"); fail(1.25);
+run(.88, 1.85, .95, "power2.in"); fail(2.85);
+run(.99, 3.4, .62, "power2.in"); fail(4.05);
+tl.to("#hook-num, #hook-label", { opacity: 0, filter: "blur(10px)", duration: .16 }, 4.62);
+PulliUI.words(tl, "#hook-over", 4.72);
+PulliUI.leave(tl, "#hook-over", 5.62);
+tl.to("#hook-track", { y: -155, duration: .3, ease: "power3.inOut" }, 5.66);
+tl.to("#hook-track", { backgroundColor: "#fff", height: 3, duration: .28 }, 5.66);
+tl.set("#hook-fill", { opacity: 0 }, 5.66);
+window.__timelines["hook"] = tl;
+</script>
+</template>

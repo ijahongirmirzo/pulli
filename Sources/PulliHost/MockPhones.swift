@@ -10,7 +10,7 @@ public struct MockPhones: DeviceWatcher {
 
     public static func make() -> MockPhones {
         // Like the Galaxy Z Fold7 from the device tests: connected at USB 2 though it supports USB 3.
-        let phone = MockDevice(serial: "MOCKFOLD7", model: "Galaxy Z Fold7", linkSpeedBitsPerSecond: 480_000_000)
+        let phone = MockDevice(serial: "MOCKFOLD7", model: ProcessInfo.processInfo.environment["PULLI_MOCK_NAME"] ?? "Galaxy Z Fold7", linkSpeedBitsPerSecond: 480_000_000)
         for day in 1...28 {
             for shot in 0..<3 {
                 let name = String(format: "DCIM/Camera/202609%02d_%02d%02d%02d.jpg", day, 9 + shot, day, shot * 7)
@@ -46,6 +46,22 @@ public struct MockPhones: DeviceWatcher {
             phone.addFolder("Music", storage: sdID)
             phone.addFile("Music/track01.mp3", size: 8_500_000, storage: sdID)
             phone.addFile("Music/track02.mp3", size: 6_200_000, storage: sdID)
+        }
+        // PULLI_MOCK_CUE=FILE: "out" pulls the cable, "in" plugs it back, "lock" and "unlock" the phone (trailer filming).
+        if let cue = ProcessInfo.processInfo.environment["PULLI_MOCK_CUE"] {
+            let thread = Thread {
+                while true {
+                    switch (try? String(contentsOfFile: cue, encoding: .utf8))?.trimmingCharacters(in: .whitespacesAndNewlines) {
+                    case "out": phone.unplug()
+                    case "in": phone.plug()
+                    case "lock": phone.setLocked(true)
+                    case "unlock": phone.setLocked(false)
+                    default: break
+                    }
+                    usleep(50_000)
+                }
+            }
+            thread.start()
         }
         return MockPhones(devices: [phone])
     }
